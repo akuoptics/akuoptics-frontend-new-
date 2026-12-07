@@ -1,0 +1,62 @@
+{
+  "aku": {
+    "color": {
+      "aku-navy": {
+        "$type": "color",
+        "$value": "#061D3E"
+      },
+      "beak-amber": {
+        "$type": "color",
+        "$value": "#DF9A3E"
+      },
+      "slate": {
+        "$type": "color",
+        "$value": "#3B5680"
+      },
+      "blue-tint": {
+        "$type": "color",
+        "$value": "#E7EEF8"
+      },
+      "sand": {
+        "$type": "color",
+        "$value": "#F2EFE8"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "#E2DFD8"
+      },
+      "body-text": {
+        "$type": "color",
+        "$value": "#3F4856"
+      },
+      "meta-text": {
+        "$type": "color",
+        "$value": "#55606E"
+      }
+    },
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "Hanken Grotesk"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "IBM Plex Mono"
+      }
+    },
+    "radius": {
+      "card": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "8px"
+      }
+    }
+  }
+}

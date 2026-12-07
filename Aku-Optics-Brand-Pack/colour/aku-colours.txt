@@ -1,0 +1,17 @@
+AKU OPTICS COLOURS
+
+Aku Navy     #061D3E   RGB 6 29 62      CMYK 90 53 0 76
+Beak Amber   #DF9A3E   RGB 223 154 62   CMYK 0 31 72 13
+Slate        #3B5680   RGB 59 86 128    CMYK 54 33 0 50
+Blue Tint    #E7EEF8   RGB 231 238 248  CMYK 7 4 0 3
+Sand         #F2EFE8   RGB 242 239 232  CMYK 0 1 4 5
+White        #FFFFFF   RGB 255 255 255  CMYK 0 0 0 0
+Line         #E2DFD8   RGB 226 223 216  CMYK 0 1 4 11
+Body Text    #3F4856   RGB 63 72 86     CMYK 27 16 0 66
+Meta Text    #55606E   RGB 85 96 110    CMYK 23 13 0 57
+
+CMYK is a straight conversion from RGB, not a proofed print value.
+Nearest Pantone starting points (NOT checked against a swatch book): Aku Navy 282 C, Beak Amber 7411 C.
+Ask your printer to match Slate and Blue Tint, and to confirm all colours before a print run.
+
+Use: aku-optics.ase imports into Adobe apps. aku-tokens.json is in the W3C design tokens format, which Figma token plugins can import. aku-colours.css is for developers.
