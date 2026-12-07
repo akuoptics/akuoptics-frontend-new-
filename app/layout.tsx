@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
 import { Footer } from '@/components/footer';
 import { MobileDock } from '@/components/mobile-dock';
 import { MotionProvider } from '@/components/motion';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { hanken, plex } from './fonts';
 import './globals.css';
-
-// The hero's typefaces, now used across the whole site: Hanken Grotesk for
-// everything, IBM Plex Mono for labels, figures and the app screens.
-const hanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-hanken', display: 'swap' });
-const plex = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://akuoptics.co.uk'),
@@ -33,18 +28,18 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-/** Phone browser bar colour, matched to the light and dark themes. */
+/** Phone browser bar colour: light by default; theme-toggle.tsx swaps it for dark. */
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#040f24' },
-  ],
+  themeColor: '#ffffff',
 };
 
-// Runs before first paint: a saved choice wins, otherwise follow the OS setting.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
+// Runs before first paint: the site is light unless the visitor picked dark with
+// the toggle. The device's dark-mode setting is deliberately ignored. Choices
+// saved before light became the default (under 'theme') are dropped, so
+// everyone starts in light; new choices are kept under 'aku-theme'.
+const themeScript = `try{localStorage.removeItem('theme');var t=localStorage.getItem('aku-theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')addEventListener('DOMContentLoaded',function(){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#040f24'})}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

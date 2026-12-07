@@ -28,7 +28,8 @@ Every page's address, title, description, search keyword and breadcrumb live in 
 
 ## Where things live
 
-- `app/globals.css`: colour tokens for both themes (`:root` = light, `[data-theme='dark']` = dark) and the shared styles (`.eyebrow`, `.display-*`, `.btn-gold`, `.btn-ghost`, `.card`, `.night` panels, `.aurora` clouds, `.screen` frames).
+- `app/fonts.ts` + `app/fonts/`: the brand typefaces, self-hosted from the brand pack (Hanken Grotesk 400–800, IBM Plex Mono 400–600). Headings use 700, card titles 600, body 400, per the brand book; Plex Mono appears only inside the product mock-ups.
+- `app/globals.css`: colour tokens for both themes (`:root` = light, `[data-theme='dark']` = dark) and the shared styles (`.display-*`, `.eyebrow` pill labels, `.btn-primary`/`.btn-secondary` for page bodies, `.btn-gold`/`.btn-ghost` for the hero and dark panels, `.card`, `.panel` inset sections, `.stage` product backdrops, `.page-hero`, `.night` panels, `.aurora` clouds, `.screen` frames).
 - `components/ui.tsx`: building blocks used by every page: `PageShell`, `SectionHeading`, `Button`, `Screen`, `FeatureCard`, `CheckList`, `CtaBand`, `Aurora`.
 - `components/site.ts`: links, navigation, footer columns, and copy shared between pages (the £249 inclusions, the guarantee).
 - `components/panels.tsx`: the product illustrations (dashboard, recall sequence, phone call, diary statuses).

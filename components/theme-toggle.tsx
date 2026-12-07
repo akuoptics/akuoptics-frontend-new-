@@ -1,44 +1,27 @@
 'use client';
 
-import { useEffect } from 'react';
 import { Icon } from './icon';
 
 type Theme = 'light' | 'dark';
 
 const applyTheme = (theme: Theme) => {
   document.documentElement.dataset.theme = theme;
-};
-
-const savedTheme = (): Theme | null => {
-  try {
-    const t = localStorage.getItem('theme');
-    return t === 'light' || t === 'dark' ? t : null;
-  } catch {
-    return null;
-  }
+  // keep the phone browser bar in step with the page
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#040f24' : '#ffffff');
 };
 
 /**
- * The initial theme is set by the inline script in app/layout.tsx. Icons and
- * labels swap with `dark:` classes, so this needs no React state and can't
- * mismatch during hydration.
+ * The site is light by default, whatever the device's setting; the initial
+ * theme is set by the inline script in app/layout.tsx. Icons and labels swap
+ * with `dark:` classes, so this needs no React state and can't mismatch
+ * during hydration.
  */
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  // Until the visitor picks a theme, keep following the OS setting live.
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      if (!savedTheme()) applyTheme(mq.matches ? 'dark' : 'light');
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   const toggle = () => {
     const next: Theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem('aku-theme', next); // read by the script in app/layout.tsx
     } catch {}
   };
 
