@@ -61,13 +61,13 @@ function Field({ field, value, onChange }: { field: (typeof fields)[number]; val
     <div className="card p-6 md:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <label htmlFor={field.id} className="block text-[17px] font-bold">
+          <label htmlFor={field.id} className="block text-[17px] font-semibold">
             {field.label}
           </label>
           <p className="mt-1 text-sm text-muted">{field.hint}</p>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-line-strong bg-surface-muted px-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25">
-          {field.prefix && <span className="font-mono text-muted">{field.prefix}</span>}
+          {field.prefix && <span className="font-medium text-muted">{field.prefix}</span>}
           <input
             id={field.id}
             type="number"
@@ -77,9 +77,9 @@ function Field({ field, value, onChange }: { field: (typeof fields)[number]; val
             step={field.step}
             value={value}
             onChange={e => onChange(Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : 0)}
-            className="h-11 w-24 bg-transparent text-right font-mono text-lg font-semibold tabular focus:outline-none"
+            className="h-11 w-24 bg-transparent text-right text-lg font-semibold tabular focus:outline-none"
           />
-          {field.suffix && <span className="font-mono text-sm text-muted">{field.suffix}</span>}
+          {field.suffix && <span className="text-sm font-medium text-muted">{field.suffix}</span>}
         </div>
       </div>
       <input
@@ -93,7 +93,7 @@ function Field({ field, value, onChange }: { field: (typeof fields)[number]; val
         className="range mt-6 w-full"
         style={{ '--p': `${pct}%` } as React.CSSProperties}
       />
-      <div className="mt-2 flex justify-between font-mono text-[11px] text-subtle">
+      <div className="tabular mt-2 flex justify-between text-xs text-subtle">
         <span>
           {field.prefix}
           {count.format(field.min)}
@@ -115,26 +115,25 @@ export function Calculator() {
   const high = useTween(result.high);
 
   return (
-    <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-12">
-      <div className="space-y-5">
+    <div className="mt-10 grid gap-6 text-left md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-12">
+      <div className="space-y-3 md:space-y-5">
         {fields.map(f => (
           <Field key={f.id} field={f} value={values[f.id]} onChange={v => setValues(s => ({ ...s, [f.id]: v }))} />
         ))}
       </div>
 
       <div className="lg:sticky lg:top-8 lg:self-start">
-        <div className="night rounded-[28px] shadow-[0_40px_80px_-30px_rgba(6,29,62,0.6)]">
+        <div className="night rounded-[24px] shadow-[0_40px_80px_-30px_rgba(6,29,62,0.6)]">
           <div aria-hidden="true" className="absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(31,99,224,0.55),transparent)]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(223,154,62,0.3),transparent)]" />
           <div className="p-7 md:p-8">
-            <p className="eyebrow !text-[#6fa8ff]">Sleeping revenue</p>
-            <p aria-live="polite" className="mt-6 text-[24px] font-bold leading-snug tracking-[-0.01em]">
+            <p aria-live="polite" className="text-[24px] font-bold leading-snug tracking-[-0.01em]">
               Around <span className="tabular text-[#8fc0ff]">{count.format(overdue)}</span> of your patients are overdue. That is{' '}
-              <span className="tabular whitespace-nowrap bg-gradient-to-r from-[#f6cd84] to-[#df9a3e] bg-clip-text text-[32px] font-extrabold text-transparent">
+              <span className="tabular whitespace-nowrap bg-gradient-to-r from-[#f6cd84] to-[#df9a3e] bg-clip-text text-[32px] font-bold text-transparent">
                 {money.format(low)}
               </span>{' '}
               to{' '}
-              <span className="tabular whitespace-nowrap bg-gradient-to-r from-[#f6cd84] to-[#df9a3e] bg-clip-text text-[32px] font-extrabold text-transparent">
+              <span className="tabular whitespace-nowrap bg-gradient-to-r from-[#f6cd84] to-[#df9a3e] bg-clip-text text-[32px] font-bold text-transparent">
                 {money.format(high)}
               </span>{' '}
               of recallable revenue sitting in your file.
@@ -154,14 +153,14 @@ export function Calculator() {
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4">
                   <dt className="muted-night">{k}</dt>
-                  <dd className="font-mono font-semibold tabular">{v}</dd>
+                  <dd className="font-semibold tabular">{v}</dd>
                 </div>
               ))}
             </dl>
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-white/[0.03] px-7 py-4 md:px-8">
             <span className="text-sm font-bold">Aku Optics</span>
-            <span className="font-mono text-xs text-[#8fa3c0]">akuoptics.co.uk/audit</span>
+            <span className="text-xs font-medium text-[#8fa3c0]">akuoptics.co.uk/audit</span>
           </div>
         </div>
         <p className="mt-5 text-sm leading-relaxed text-muted">

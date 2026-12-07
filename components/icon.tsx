@@ -9,6 +9,7 @@ const paths: Record<IconName, ReactNode> = {
   x: <path d="M6 6l12 12M18 6 6 18" />,
   dash: <path d="M7 12h10" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  chevron: <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   play: <path d="m9 5 11 7-11 7V5Z" />,
   calendar: (

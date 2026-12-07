@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Header } from './header';
 import { Icon } from './icon';
+import { Swipe } from './swipe';
 import type { Crumb } from '@/content/pages';
 import { demoUrl, reassurance, trialUrl, type IconName } from './site';
 
@@ -20,29 +21,38 @@ export function Aurora({ className = '' }: { className?: string }) {
   );
 }
 
+/** Page width used by every section. */
+const container = 'mx-auto w-full max-w-[1240px] px-5 sm:px-6 md:px-12';
+
 /* ---------- type ---------- */
 
+/** Small pill label above a heading ("The platform", "Recalls"). */
+export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`eyebrow ${className}`}>{children}</p>;
+}
+
+/** Section introduction: optional pill label, heading and lead. Centred by default. */
 export function SectionHeading({
-  eyebrow,
   title,
   lead,
-  align = 'left',
+  eyebrow,
+  align = 'center',
   className = '',
   night = false,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
+  eyebrow?: ReactNode;
   align?: 'left' | 'center';
   className?: string;
   night?: boolean;
 }) {
   const centre = align === 'center';
   return (
-    <div className={`${centre ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
-      {eyebrow && <p className={`eyebrow ${night ? '!text-[#6fa8ff]' : ''}`}>{eyebrow}</p>}
-      <h2 className={`display-2 ${eyebrow ? 'mt-5' : ''}`}>{title}</h2>
-      {lead && <div className={`lead mt-6 space-y-4 ${centre ? 'mx-auto' : ''} max-w-2xl ${night ? 'muted-night' : ''}`}>{lead}</div>}
+    <div className={`${centre ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl max-lg:mx-auto max-lg:text-center'} ${className}`}>
+      {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
+      <h2 className="display-2">{title}</h2>
+      {lead && <div className={`lead mt-5 space-y-4 ${centre ? 'mx-auto' : 'max-lg:mx-auto'} max-w-2xl ${night ? 'muted-night' : ''}`}>{lead}</div>}
     </div>
   );
 }
@@ -51,20 +61,26 @@ export function SectionHeading({
 
 const isInternal = (href: string) => href.startsWith('/') || href.startsWith('#');
 
+/**
+ * primary: navy (the brand book's button). secondary: white with a fine edge.
+ * gold and ghost-night are for the always-dark panels, where amber is the one
+ * warm accent on screen. "ghost" is kept as another name for secondary.
+ */
 export function Button({
   href,
   children,
-  variant = 'gold',
+  variant = 'primary',
   size,
   className = '',
 }: {
   href: string;
   children: ReactNode;
-  variant?: 'gold' | 'ghost' | 'ghost-night';
+  variant?: 'primary' | 'secondary' | 'gold' | 'ghost' | 'ghost-night';
   size?: 'sm';
   className?: string;
 }) {
-  const cls = `btn btn-${variant} ${size === 'sm' ? 'btn-sm' : ''} ${className}`;
+  const v = variant === 'ghost' ? 'secondary' : variant;
+  const cls = `btn btn-${v} ${size === 'sm' ? 'btn-sm' : ''} ${className}`;
   if (isInternal(href)) {
     return (
       <Link href={href} className={cls}>
@@ -100,19 +116,28 @@ export function ArrowLink({ href, children, className = '' }: { href: string; ch
 
 /* ---------- lists ---------- */
 
+/**
+ * Ticked list. From lg up: a column of ticks. Below lg, where every section is
+ * centred, the items become small centred pills so the ticks line up neatly.
+ */
 export function CheckList({ items, className = '', night = false }: { items: ReactNode[]; className?: string; night?: boolean }) {
   return (
-    <ul className={`space-y-3.5 ${className}`}>
+    <ul className={`max-lg:flex max-lg:flex-wrap max-lg:justify-center max-lg:gap-2 lg:space-y-3 ${className}`}>
       {items.map((item, i) => (
-        <li key={i} className="flex gap-3.5">
+        <li
+          key={i}
+          className={`flex gap-3 max-lg:items-center max-lg:gap-2 max-lg:rounded-full max-lg:px-3.5 max-lg:py-2 max-lg:text-[14px] max-lg:leading-snug ${
+            night ? 'max-lg:bg-white/10' : 'max-lg:bg-chip'
+          }`}
+        >
           <span
-            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full max-lg:h-4 max-lg:w-4 lg:mt-[3px] ${
               night ? 'bg-[#6fa8ff]/15 text-[#8fc0ff]' : 'bg-accent-soft text-accent'
             }`}
           >
-            <Icon name="check" className="h-3.5 w-3.5" />
+            <Icon name="check" className="h-3 w-3 [stroke-width:2.6] max-lg:h-2.5 max-lg:w-2.5" />
           </span>
-          <span className="leading-relaxed">{item}</span>
+          <span className="lg:leading-relaxed">{item}</span>
         </li>
       ))}
     </ul>
@@ -162,12 +187,7 @@ export function Screen({
           />
         </div>
       </div>
-      {caption && (
-        <figcaption className={`mx-auto mt-6 flex max-w-2xl items-start justify-center gap-3 text-center text-[15px] leading-relaxed ${night ? 'muted-night' : 'text-muted'}`}>
-          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-          {caption}
-        </figcaption>
-      )}
+      {caption && <figcaption className={`mt-4 text-center text-sm leading-relaxed ${night ? 'muted-night' : 'text-subtle'}`}>{caption}</figcaption>}
     </figure>
   );
 }
@@ -188,16 +208,15 @@ export function FeatureCard({
   className?: string;
 }) {
   return (
-    <div data-reveal-item className={`card card-hover group relative overflow-hidden p-7 ${className}`}>
-      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-      <div className="flex items-start justify-between">
+    <div data-reveal-item className={`card card-hover p-6 max-md:text-center md:p-7 ${className}`}>
+      <div className="flex items-start justify-between max-md:justify-center">
         <span className="icon-tile">
-          <Icon name={icon} className="h-6 w-6" />
+          <Icon name={icon} className="h-[22px] w-[22px]" />
         </span>
-        {index && <span className="font-mono text-xs font-semibold text-subtle">{index}</span>}
+        {index && <span className="label">{index}</span>}
       </div>
-      <h3 className="mt-6 text-xl font-extrabold tracking-[-0.015em]">{title}</h3>
-      <div className="mt-3 leading-relaxed text-muted">{children}</div>
+      <h3 className="mt-5 text-[19px] font-semibold tracking-[-0.01em]">{title}</h3>
+      <div className="mt-2 leading-relaxed text-muted">{children}</div>
     </div>
   );
 }
@@ -218,17 +237,16 @@ export function CtaBand({
   note?: string | null;
 }) {
   return (
-    <section className="px-4 pb-24 pt-8 md:px-8 md:pb-32">
-      <div data-reveal className="night mx-auto max-w-[1320px] rounded-[32px] px-6 py-20 text-center md:rounded-[40px] md:px-16 md:py-28">
-        <Aurora />
-        <div aria-hidden="true" className="dot-grid absolute inset-0 -z-10 opacity-60" />
+    <section className="px-3 pb-20 pt-6 md:px-6 md:pb-28">
+      <div data-reveal className="night mx-auto max-w-[1440px] rounded-[28px] px-6 py-16 text-center md:rounded-[36px] md:px-16 md:py-24">
+        <Aurora className="opacity-70" />
         {/* the Aku icon, large and faint, behind the message */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} aria-hidden="true" className="pointer-events-none absolute -right-24 -top-16 -z-10 w-[420px] opacity-[0.035] md:w-[560px]" />
-        <h2 className="display-2 mx-auto max-w-4xl">{title}</h2>
-        <p className="lead muted-night mx-auto mt-6 max-w-2xl">{text}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href={primary.href}>
+        <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} aria-hidden="true" className="pointer-events-none absolute -right-24 -top-16 -z-10 w-[420px] opacity-[0.04] md:w-[560px]" />
+        <h2 className="display-2 mx-auto max-w-3xl">{title}</h2>
+        <p className="lead muted-night mx-auto mt-5 max-w-xl">{text}</p>
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button href={primary.href} variant="gold">
             {primary.label} <Icon className="h-4 w-4" />
           </Button>
           {secondary && (
@@ -237,7 +255,16 @@ export function CtaBand({
             </Button>
           )}
         </div>
-        {note && <p className="mt-8 font-mono text-xs tracking-wide text-[#8fa3c0]">{note}</p>}
+        {note && (
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#b7c6dc]">
+            {note.split(' · ').map(n => (
+              <li key={n} className="flex items-center gap-2">
+                <Icon name="check" className="h-4 w-4 text-[#8fc0ff]" />
+                {n}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
@@ -245,7 +272,7 @@ export function CtaBand({
 
 /* ---------- breadcrumbs ---------- */
 
-export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+export function Breadcrumbs({ crumbs, centre = false }: { crumbs: Crumb[]; centre?: boolean }) {
   if (!crumbs.length) return null;
   const trail: Crumb[] = [{ name: 'Home', href: '/' }, ...crumbs];
   const ld = {
@@ -254,17 +281,17 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
     itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.href ? { item: `https://akuoptics.co.uk${c.href}` } : {}) })),
   };
   return (
-    <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-wide text-subtle">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+    <nav aria-label="Breadcrumb" className="text-sm text-subtle">
+      <ol className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 ${centre ? 'justify-center' : ''}`}>
         {trail.map((c, i) => (
-          <li key={i} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden="true">/</span>}
+          <li key={i} className="flex items-center gap-1.5">
+            {i > 0 && <Icon name="chevron" className="h-3.5 w-3.5 -rotate-90 opacity-60" />}
             {c.href && i < trail.length - 1 ? (
-              <Link href={c.href} className="transition-colors hover:text-accent">
+              <Link href={c.href} className="font-medium transition-colors hover:text-accent">
                 {c.name}
               </Link>
             ) : (
-              <span aria-current="page" className="text-muted">
+              <span aria-current="page" className="font-medium text-ink">
                 {c.name}
               </span>
             )}
@@ -278,14 +305,14 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 
 /* ---------- calls to action ---------- */
 
-/** Start free trial + Book a demo, the prototype's standard pair. */
+/** Start free trial + Book a demo, the standard pair. Full width on phones. */
 export function CtaRow({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
+    <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
       <Button href={trialUrl}>
         Start free trial <Icon className="h-4 w-4" />
       </Button>
-      <Button href={demoUrl} variant="ghost">
+      <Button href={demoUrl} variant="secondary">
         Book a demo
       </Button>
     </div>
@@ -295,7 +322,7 @@ export function CtaRow({ className = '' }: { className?: string }) {
 /** Small reassurance ticks under a call to action. */
 export function Ticks({ items, className = '' }: { items: string[]; className?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted ${className}`}>
+    <ul className={`flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted max-md:justify-center ${className}`}>
       {items.map(t => (
         <li key={t} className="flex items-center gap-2">
           <Icon name="check" className="h-4 w-4 text-accent" />
@@ -306,7 +333,7 @@ export function Ticks({ items, className = '' }: { items: string[]; className?: 
   );
 }
 
-/** The prototype's closing panel, in the hero's night style. */
+/** The closing panel, in the hero's night style. */
 export function Closing({
   title = 'Your practice, minus the busywork.',
   text = 'Try Aku on demo data for 14 days. When you are ready, we move your patients across.',
@@ -323,7 +350,7 @@ export function Closing({
       title={
         <>
           {head}
-          {tail && <span className="text-[#6fa8ff] [text-shadow:0_0_28px_rgba(111,168,255,0.5)]">{tail}</span>}
+          {tail && <span className="text-[#8fc0ff]">{tail}</span>}
         </>
       }
       text={text}
@@ -336,29 +363,47 @@ export function Closing({
 
 /* ---------- section layouts ---------- */
 
-/** A full-width band. `alt` gives it the soft tinted background. */
+/**
+ * A page section. Plain bands sit on the page; `alt` bands are drawn as a large
+ * rounded tinted panel with a margin round it, so the page reads as a set of
+ * distinct blocks rather than stripes.
+ */
 export function Band({ children, alt = false, id, className = '' }: { children: ReactNode; alt?: boolean; id?: string; className?: string }) {
+  if (alt) {
+    return (
+      <section id={id} className="relative px-3 py-2 md:px-6 md:py-3">
+        <div className={`panel mx-auto max-w-[1440px] py-16 md:py-24 ${className}`}>
+          <div className={container}>{children}</div>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section id={id} className={`relative ${alt ? 'bg-page-alt' : ''} py-20 md:py-28 ${className}`}>
-      <div className="mx-auto max-w-[1320px] px-6 md:px-12">{children}</div>
+    <section id={id} className={`relative py-16 md:py-24 ${className}`}>
+      <div className={container}>{children}</div>
     </section>
   );
 }
 
-/** Text on one side, a visual on the other (the prototype's "split"). */
+/** Product visual on its soft gridded backdrop. */
+export function Stage({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`stage p-4 sm:p-8 md:p-10 ${className}`}>{children}</div>;
+}
+
+/** Text on one side, a product visual on its stage on the other. */
 export function Split({
-  eyebrow,
   title,
   lead,
+  eyebrow,
   items,
   link,
   visual,
   flip = false,
   children,
 }: {
-  eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
+  eyebrow?: ReactNode;
   items?: ReactNode[];
   link?: [label: string, href: string];
   visual?: ReactNode;
@@ -366,12 +411,18 @@ export function Split({
   children?: ReactNode;
 }) {
   return (
-    <div data-reveal className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <div className={flip ? 'lg:order-2' : ''}>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="display-2 mt-5">{title}</h2>
-        {lead && <p className="lead mt-6 max-w-xl">{lead}</p>}
-        {items && <CheckList items={items} className="mt-8 text-[17px] text-muted [&_strong]:text-ink" />}
+    <div data-reveal className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+      {/* phones and tablets: the text is centred; beside the visual (lg up) it reads from the left */}
+      <div className={`max-lg:mx-auto max-lg:max-w-2xl max-lg:text-center ${flip ? 'lg:order-2' : ''}`}>
+        {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
+        <h2 className="display-2">{title}</h2>
+        {lead && <p className="lead mt-5 max-w-xl max-lg:mx-auto">{lead}</p>}
+        {items && (
+          <CheckList
+            items={items}
+            className="mt-7 max-w-xl text-base text-muted max-lg:mx-auto lg:text-[17px] [&_strong]:font-semibold [&_strong]:text-ink"
+          />
+        )}
         {children}
         {link && (
           <ArrowLink href={link[1]} className="mt-8">
@@ -379,94 +430,147 @@ export function Split({
           </ArrowLink>
         )}
       </div>
-      {visual && <div className={flip ? 'lg:order-1' : ''}>{visual}</div>}
+      {visual && <Stage className={flip ? 'lg:order-1' : ''}>{visual}</Stage>}
     </div>
   );
 }
 
-/** Grid of simple cards: optional icon, step number or tag above a title and text. */
+/** Numbered step badge (switching, how it works). */
+export function StepBadge({ n }: { n: string }) {
+  return (
+    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-[15px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(6,29,62,0.6)] dark:bg-white dark:text-navy">
+      {Number(n) || n}
+    </span>
+  );
+}
+
+/**
+ * Grid of simple cards: optional icon, step number or tag above a title and text.
+ * Phones: the cards become a swipeable row, so a section shows one tidy card
+ * at a time instead of a long column of text.
+ */
 export function CardGrid({
   items,
   cols = 3,
 }: {
   items: { title: string; text: ReactNode; icon?: IconName; step?: string; tag?: ReactNode }[];
   cols?: 2 | 3 | 4;
+  /** Kept for older call sites: phones always swipe now. */
+  layout?: 'swipe' | 'list';
 }) {
   const grid = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols];
   return (
-    <div data-reveal className={`mt-12 grid gap-5 ${grid}`}>
+    <Swipe className={`mt-8 md:mt-14 md:gap-5 ${grid}`}>
       {items.map(it => (
-        <div key={it.title} data-reveal-item className="card card-hover group relative overflow-hidden p-7">
-          {it.icon && (
-            <span className="icon-tile mb-6">
-              <Icon name={it.icon} className="h-6 w-6" />
-            </span>
-          )}
-          {it.step && (
-            <span className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#edb462] to-[#df9a3e] font-mono text-sm font-semibold text-navy shadow-[0_10px_24px_-8px_rgba(223,154,62,0.7)]">
-              {it.step}
-            </span>
-          )}
-          {it.tag && <div className="mb-4">{it.tag}</div>}
-          <h3 className="text-xl font-extrabold tracking-[-0.015em]">{it.title}</h3>
-          <div className="mt-3 leading-relaxed text-muted">{it.text}</div>
+        <div key={it.title} data-reveal-item className="card card-hover p-5 max-md:text-center md:p-7">
+          <div>
+            {it.icon && (
+              <span className="icon-tile mb-4 shrink-0 md:mb-5">
+                <Icon name={it.icon} className="h-[22px] w-[22px]" />
+              </span>
+            )}
+            {it.step && (
+              <span className="mb-4 block md:mb-5">
+                <StepBadge n={it.step} />
+              </span>
+            )}
+            <div className="min-w-0">
+              {it.tag && <div className="mb-3">{it.tag}</div>}
+              <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.01em] md:text-[19px]">{it.title}</h3>
+              <div className="mt-1.5 text-[15px] leading-relaxed text-muted md:mt-2 md:text-base">{it.text}</div>
+            </div>
+          </div>
         </div>
       ))}
-    </div>
+    </Swipe>
   );
 }
 
 /** Cards that link to another page. */
 export function LinkCards({ items, cta = 'See more', cols = 3 }: { items: { href: string; title: string; text: string; tag?: string }[]; cta?: string; cols?: 3 | 4 }) {
   return (
-    <div data-reveal className={`mt-12 grid gap-5 sm:grid-cols-2 ${cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+    <Swipe label="Pages" className={`mt-8 md:mt-14 md:gap-5 md:grid-cols-2 ${cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
       {items.map(it => (
-        <Link key={it.href} href={it.href} data-reveal-item className="card card-hover group flex flex-col p-7">
-          {it.tag && <span className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">{it.tag}</span>}
-          <h3 className="text-xl font-extrabold tracking-[-0.015em] transition-colors group-hover:text-accent">{it.title}</h3>
-          <p className="mt-3 flex-1 leading-relaxed text-muted">{it.text}</p>
-          <span className="link-arrow mt-6">
+        <Link key={it.href} href={it.href} data-reveal-item className="card card-hover group flex flex-col p-5 max-md:items-center max-md:text-center md:p-7">
+          {it.tag && <span className="label mb-3">{it.tag}</span>}
+          <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.01em] transition-colors group-hover:text-accent md:text-[19px]">{it.title}</h3>
+          <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted md:text-base">{it.text}</p>
+          <span className="link-arrow mt-5 text-[15px]">
             {cta}
             <Icon className="h-4 w-4" />
           </span>
         </Link>
       ))}
-    </div>
+    </Swipe>
   );
 }
 
-/** "A system of record" versus "Aku", row by row. */
+const AkuMark = ({ className = '' }: { className?: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} className={`w-auto ${className}`} />
+);
+
+/**
+ * "A system of record" versus "Aku", row by row. Desktop: a comparison table
+ * with the Aku column raised in navy. Phones: one small card per row.
+ */
 export function VsRows({ rows, themLabel = 'A system of record' }: { rows: { label: string; them: ReactNode; aku: ReactNode }[]; themLabel?: string }) {
+  const navyCell = 'bg-navy text-[#c9d6ea] dark:bg-[#0f2a55] [&_strong]:font-semibold [&_strong]:text-white';
   return (
-    <div data-reveal className="mt-12 overflow-hidden rounded-[26px] border border-line bg-surface shadow-[var(--card-shadow)]">
-      {rows.map((r, i) => (
-        <div key={r.label} data-reveal-item className={`grid gap-4 p-6 md:grid-cols-[0.8fr_1fr_1.15fr] md:items-center md:gap-8 md:px-8 ${i ? 'border-t border-line' : ''}`}>
-          <h3 className="text-lg font-extrabold tracking-[-0.01em]">{r.label}</h3>
-          <div className="text-[15px] leading-relaxed text-muted">
-            <span className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">{themLabel}</span>
-            {r.them}
-          </div>
-          <div className="relative rounded-2xl border border-accent/25 bg-accent-soft p-4 text-[15px] leading-relaxed">
-            <span className="mb-1 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/aku/aku-icon-colour.svg" alt="" width={392} height={328} className="h-4 w-auto dark:hidden" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} className="hidden h-4 w-auto dark:block" />
-              Aku
-            </span>
-            {r.aku}
-          </div>
+    <div data-reveal className="mt-10 md:mt-14">
+      {/* desktop and tablet */}
+      <div className="hidden rounded-[24px] bg-surface p-3 pl-8 shadow-[var(--card-shadow)] md:grid md:grid-cols-[0.7fr_1fr_1.15fr]">
+        <div />
+        <div className="label flex items-end px-6 pb-4">{themLabel}</div>
+        <div className={`${navyCell} flex items-center gap-2.5 rounded-t-[18px] px-7 pb-4 pt-6 text-[15px] font-semibold text-white`}>
+          <AkuMark className="h-5" /> With Aku
         </div>
-      ))}
+        {rows.map((r, i) => {
+          const last = i === rows.length - 1;
+          return (
+            <div key={r.label} data-reveal-item className="contents">
+              <h3 className="flex items-center border-t border-line py-6 pr-4 text-[17px] font-semibold tracking-[-0.01em]">{r.label}</h3>
+              <div className="flex gap-3 border-t border-line px-6 py-6 text-[15px] leading-relaxed text-muted">
+                <Icon name="x" className="mt-1 h-4 w-4 shrink-0 text-subtle/70" />
+                <div>{r.them}</div>
+              </div>
+              <div className={`${navyCell} flex gap-3 border-t border-white/10 px-7 py-6 text-[15px] leading-relaxed ${last ? 'rounded-b-[18px]' : ''}`}>
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6fa8ff]/20 text-[#9cc3ff]">
+                  <Icon name="check" className="h-3 w-3 [stroke-width:2.6]" />
+                </span>
+                <div>{r.aku}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* phones: one card per row, swiped */}
+      <div className="md:hidden">
+        <Swipe label="Comparison">
+        {rows.map(r => (
+          <div key={r.label} data-reveal-item className="card flex flex-col p-5 text-center">
+            <h3 className="text-[17px] font-semibold tracking-[-0.01em]">{r.label}</h3>
+            <p className="mb-4 mt-2.5 flex justify-center gap-2.5 text-[15px] leading-relaxed text-subtle">
+              <Icon name="x" className="mt-1 h-4 w-4 shrink-0 opacity-70" />
+              <span>{r.them}</span>
+            </p>
+            <div className={`${navyCell} mt-auto flex justify-center gap-2.5 rounded-xl p-4 text-[15px] leading-relaxed`}>
+              <AkuMark className="mt-0.5 h-4 shrink-0" />
+              <div>{r.aku}</div>
+            </div>
+          </div>
+        ))}
+        </Swipe>
+      </div>
     </div>
   );
 }
 
 /* ---------- inner page shell ---------- */
 
-/** Header, colour clouds, breadcrumbs and the page introduction, for every page except home. */
+/** Header, a soft page-top wash, breadcrumbs and the page introduction, for every page except home. */
 export function PageShell({
-  eyebrow,
   title,
   lead,
   intro,
@@ -474,8 +578,8 @@ export function PageShell({
   crumbs = [],
   cta = false,
   compact = false,
+  align = 'center',
 }: {
-  eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   /** Extra content inside the introduction (a screenshot, the audit calculator…). */
@@ -485,22 +589,23 @@ export function PageShell({
   /** Show Start free trial + Book a demo under the lead. */
   cta?: boolean;
   compact?: boolean;
+  align?: 'left' | 'center';
 }) {
+  const centre = align === 'center';
   return (
     <div className="relative isolate">
-      <Aurora className={`aurora-fade ${compact ? 'h-[560px]' : 'h-[860px]'}`} />
-      <div aria-hidden="true" className="dot-grid absolute inset-x-0 top-0 -z-10 h-[700px] opacity-50" />
       <Header sticky />
       <main id="main">
-        <section className={`mx-auto max-w-[1320px] px-6 md:px-12 ${compact ? 'pb-12 pt-10 md:pt-14' : 'pb-16 pt-10 md:pb-24 md:pt-14'}`}>
-          <Breadcrumbs crumbs={crumbs} />
-          <div className={`max-w-4xl ${crumbs.length ? 'mt-10 md:mt-14' : 'mt-6 md:mt-12'}`}>
-            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-            <h1 className={`display-1 ${eyebrow ? 'mt-6' : ''}`}>{title}</h1>
-            {lead && <div className="lead mt-7 max-w-2xl">{lead}</div>}
-            {cta && <CtaRow className="mt-9" />}
+        <section className="page-hero">
+          <div className={`${container} ${compact ? 'pb-12 pt-8 md:pb-16 md:pt-14' : 'pb-14 pt-8 md:pb-20 md:pt-16'}`}>
+            <Breadcrumbs crumbs={crumbs} centre={centre} />
+            <div className={`${centre ? 'mx-auto max-w-4xl text-center' : 'max-w-4xl max-md:mx-auto max-md:text-center'} ${crumbs.length ? 'mt-8 md:mt-10' : 'mt-4 md:mt-8'}`}>
+              <h1 className="display-1">{title}</h1>
+              {lead && <div className={`lead mt-5 max-w-2xl md:mt-6 ${centre ? 'mx-auto' : 'max-md:mx-auto'}`}>{lead}</div>}
+              {cta && <CtaRow className={`mt-8 ${centre ? 'sm:justify-center' : ''}`} />}
+            </div>
+            {intro}
           </div>
-          {intro}
         </section>
         {children}
       </main>
@@ -508,9 +613,12 @@ export function PageShell({
   );
 }
 
-/** "<strong>Label.</strong> rest" — the prototype's bold-led list items. */
+/**
+ * "<strong>Label.</strong> rest": bold-led list items. Below lg only the bold
+ * point shows, so the centred lists stay short; the explanation is there from lg up.
+ */
 export const lead = (label: string, rest: string) => (
   <>
-    <strong>{label}</strong> {rest}
+    <strong>{label}</strong> <span className="max-lg:hidden">{rest}</span>
   </>
 );

@@ -19,12 +19,11 @@ export function ArticlePage({ article, crumbs }: { article: Article; crumbs: { n
   return (
     <PageShell
       crumbs={crumbs}
-      eyebrow={`${guide ? 'Guide' : 'Blog'} · ${article.cluster}`}
       title={article.title}
       lead={
         <>
           <p>{article.description}</p>
-          <p className="mt-6 flex items-center gap-2 font-mono text-sm text-subtle">
+          <p className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-subtle">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/aku/aku-icon-colour.svg" alt="" width={392} height={328} className="h-5 w-auto dark:hidden" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,12 +62,12 @@ export function ArticleHub({ items, kind }: { items: Article[]; kind: 'Guide' | 
               <div className="dot-grid absolute inset-0 opacity-40" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} className="absolute -bottom-6 -right-4 w-36 opacity-25 transition-transform duration-500 group-hover:scale-110" />
-              <span className="absolute left-6 top-6 rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">
+              <span className="absolute left-6 top-6 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                 {a.cluster || kind}
               </span>
             </div>
-            <div className="flex flex-1 flex-col p-7">
-              <h2 className="text-xl font-extrabold leading-snug tracking-[-0.015em] transition-colors group-hover:text-accent">{a.title}</h2>
+            <div className="flex flex-1 flex-col p-6 max-md:items-center max-md:text-center md:p-7">
+              <h2 className="text-[19px] font-semibold leading-snug tracking-[-0.01em] transition-colors group-hover:text-accent">{a.title}</h2>
               <p className="mt-3 flex-1 leading-relaxed text-muted">{a.description}</p>
               <span className="link-arrow mt-6">
                 Read the {kind.toLowerCase()}

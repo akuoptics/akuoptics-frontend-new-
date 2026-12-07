@@ -3,15 +3,12 @@ import type { Crumb } from '@/content/pages';
 import { FaqSection } from './faq';
 import { Band, Closing, LinkCards, PageShell, Split } from './ui';
 
-export type FeatureBlock = { eyebrow: string; title: ReactNode; lead: string; items: ReactNode[]; visual: ReactNode };
+export type FeatureBlock = { title: ReactNode; lead: string; items: ReactNode[]; visual: ReactNode };
 
 /** "Keep reading" links at the foot of a page. */
-export function Related({ items, title = 'Keep reading', alt = false }: { items: { href: string; title: string; text: string }[]; title?: string; alt?: boolean }) {
+export function Related({ items, alt = false }: { items: { href: string; title: string; text: string }[]; alt?: boolean }) {
   return (
     <Band alt={alt}>
-      <p data-reveal className="eyebrow">
-        {title}
-      </p>
       <LinkCards items={items} cta="Read more" />
     </Band>
   );
@@ -23,7 +20,6 @@ export function Related({ items, title = 'Keep reading', alt = false }: { items:
  */
 export function FeaturePage({
   crumbs,
-  eyebrow,
   title,
   lead,
   intro,
@@ -34,7 +30,6 @@ export function FeaturePage({
   closing,
 }: {
   crumbs: Crumb[];
-  eyebrow: string;
   title: ReactNode;
   lead: string;
   intro?: ReactNode;
@@ -45,10 +40,10 @@ export function FeaturePage({
   closing?: { title: string; text: string };
 }) {
   return (
-    <PageShell crumbs={crumbs} eyebrow={eyebrow} title={title} lead={<p>{lead}</p>} cta intro={intro}>
+    <PageShell crumbs={crumbs} title={title} lead={<p>{lead}</p>} cta intro={intro}>
       {blocks.map((b, i) => (
-        <Band key={b.eyebrow} alt={i % 2 === 0}>
-          <Split flip={i % 2 === 1} eyebrow={b.eyebrow} title={b.title} lead={b.lead} items={b.items} visual={b.visual} />
+        <Band key={i} alt={i % 2 === 0}>
+          <Split flip={i % 2 === 1} title={b.title} lead={b.lead} items={b.items} visual={b.visual} />
         </Band>
       ))}
       <FaqSection title={faqTitle} items={faqs} alt={blocks.length % 2 === 0} />

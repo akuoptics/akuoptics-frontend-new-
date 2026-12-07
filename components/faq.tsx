@@ -1,27 +1,38 @@
+import { chevronClass } from './chevron';
 import { Icon } from './icon';
+import { Band, SectionHeading } from './ui';
 
 type QA = { q: string; a: string; id?: string };
 
-/** Accordion of questions, built on <details> so it works without JavaScript. */
+/** Questions as separate soft cards, built on <details> so they work without JavaScript. */
 export function Faq({ items }: { items: QA[] }) {
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-[24px] border border-line bg-surface shadow-[var(--card-shadow)]">
+    <div className="space-y-3">
       {items.map((item, i) => (
-        <details key={item.q} id={item.id ? `faq-${item.id}` : undefined} className="group" open={i === 0}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-6 text-[18px] font-bold transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent md:px-8 [&::-webkit-details-marker]:hidden">
-            {item.q}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong text-accent transition-all duration-300 group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-white dark:group-open:text-navy">
-              <Icon name="plus" className="h-4 w-4" />
+        <details
+          key={item.q}
+          id={item.id ? `faq-${item.id}` : undefined}
+          className="group rounded-2xl bg-surface shadow-[var(--card-shadow)] transition-shadow open:shadow-[var(--card-shadow-hover)]"
+          open={i === 0}
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-5 max-md:text-center text-[17px] font-semibold leading-snug tracking-[-0.01em] transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:px-7 md:py-6 md:text-[18px] [&::-webkit-details-marker]:hidden">
+            <span aria-hidden="true" className="h-8 w-8 shrink-0 md:hidden" />
+            <span className="flex-1">{item.q}</span>
+            <span className={`${chevronClass(false)} group-open:hidden`}>
+              <Icon name="chevron" className="h-4 w-4 [stroke-width:2.2]" />
+            </span>
+            <span className={`${chevronClass(true)} hidden group-open:flex`}>
+              <Icon name="chevron" className="h-4 w-4 [stroke-width:2.2]" />
             </span>
           </summary>
-          <p className="max-w-2xl px-6 pb-7 leading-relaxed text-muted md:px-8">{item.a}</p>
+          <p className="-mt-1 max-w-2xl px-5 pb-6 text-[15px] max-md:text-center leading-relaxed text-muted md:px-7 md:text-base">{item.a}</p>
         </details>
       ))}
     </div>
   );
 }
 
-/** "Questions" section: heading on the left, accordion on the right, plus FAQPage data for search. */
+/** "Questions" section: centred heading over the questions, plus FAQPage data for search. */
 export function FaqSection({ title, items, alt = true }: { title: string; items: QA[]; alt?: boolean }) {
   const ld = {
     '@context': 'https://schema.org',
@@ -32,19 +43,21 @@ export function FaqSection({ title, items, alt = true }: { title: string; items:
   const words = title.split(' ');
   const last = words.pop();
   return (
-    <section id="faq" className={`relative py-20 md:py-28 ${alt ? 'bg-page-alt' : ''}`}>
-      <div className="mx-auto grid max-w-[1320px] gap-10 px-6 md:px-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-        <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
-          <p className="eyebrow">Questions</p>
-          <h2 className="display-2 mt-5">
-            {words.join(' ')} <span className="hl">{last}</span>
-          </h2>
-        </div>
-        <div data-reveal>
-          <Faq items={items} />
-        </div>
+    <Band alt={alt} id="faq">
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Questions"
+          title={
+            <>
+              {words.join(' ')} <span className="hl">{last}</span>
+            </>
+          }
+        />
+      </div>
+      <div data-reveal className="mx-auto mt-10 max-w-3xl md:mt-12">
+        <Faq items={items} />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-    </section>
+    </Band>
   );
 }

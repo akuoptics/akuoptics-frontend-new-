@@ -3,20 +3,27 @@ import { Icon } from './icon';
 import { trialUrl } from './site';
 import { Button, CheckList } from './ui';
 
-/** Aku Core at £249 a month, with a glowing gold edge (home and pricing). */
-export function CorePriceCard({ items, actions }: { items: ReactNode[]; actions?: ReactNode }) {
+/** Aku Core at £249 a month (home and pricing). */
+export function CorePriceCard({ items, actions, className = '' }: { items: ReactNode[]; actions?: ReactNode; className?: string }) {
   return (
-    <div className="relative rounded-[30px] bg-gradient-to-br from-[#f6cd84] via-[#df9a3e]/70 to-accent/50 p-[1.5px] shadow-[0_40px_80px_-40px_rgba(223,154,62,0.55)]">
-      <div className="relative h-full overflow-hidden rounded-[28.5px] bg-surface p-8 md:p-10">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(223,154,62,0.28),transparent)]" />
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-gold-ink">Aku Core</p>
-        <p className="mt-4 flex items-end gap-3">
-          <span className="text-[clamp(64px,7vw,92px)] font-extrabold leading-[0.9] tracking-[-0.05em]">£249</span>
-          <span className="pb-2 font-mono text-sm text-muted">a month</span>
+    <div className={`relative flex flex-col overflow-hidden rounded-[24px] bg-surface shadow-[0_30px_70px_-34px_rgba(6,29,62,0.4)] ${className}`}>
+      <div className="flex min-h-[60px] items-center justify-between gap-4 border-b border-line bg-surface-muted px-6 py-3 md:px-9">
+        <p className="flex items-center gap-2.5 font-semibold">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/aku/aku-icon-colour.svg" alt="" width={392} height={328} className="h-5 w-auto dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} className="hidden h-5 w-auto dark:block" />
+          Aku Core
         </p>
-        <div className="my-8 h-px bg-gradient-to-r from-line-strong via-line to-transparent" />
-        <CheckList items={items} className="text-[16px]" />
-        <div className="mt-9 flex flex-wrap gap-3">
+        <span className="rounded-full bg-[#df9a3e]/15 px-3 py-1 text-xs font-semibold text-gold-ink">No contract</span>
+      </div>
+      <div className="flex flex-1 flex-col p-6 md:p-9">
+        <p className="flex items-end gap-2 max-md:justify-center">
+          <span className="text-[56px] font-bold leading-[0.95] tracking-[-0.04em] md:text-[72px]">£249</span>
+          <span className="pb-1.5 text-[15px] font-medium text-muted md:pb-2.5">a month</span>
+        </p>
+        <CheckList items={items} className="mt-7 text-base" />
+        <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
           {actions ?? (
             <Button href={trialUrl}>
               Start free trial <Icon className="h-4 w-4" />

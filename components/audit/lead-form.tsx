@@ -56,7 +56,7 @@ export function LeadForm() {
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#35a05a] text-white shadow-[0_14px_30px_-8px_rgba(53,160,90,0.6)]">
           <Icon name="check" className="h-7 w-7" />
         </span>
-        <p className="mt-6 text-2xl font-extrabold tracking-[-0.02em]">That is with us.</p>
+        <p className="mt-6 text-2xl font-bold tracking-[-0.02em]">That is with us.</p>
         <p className="mt-3 leading-relaxed text-muted">
           We will send your audit within two working days. If we need your export first, we will reply with exactly what to send and how.
         </p>

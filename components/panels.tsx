@@ -12,9 +12,7 @@ import type { IconName } from './site';
 function PanelShell({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      {/* soft colour behind the card */}
-      <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[40px] bg-[radial-gradient(60%_60%_at_30%_30%,rgba(52,112,228,0.16),transparent),radial-gradient(50%_50%_at_80%_80%,rgba(223,154,62,0.14),transparent)] blur-xl dark:bg-[radial-gradient(60%_60%_at_30%_30%,rgba(31,99,224,0.35),transparent),radial-gradient(50%_50%_at_80%_80%,rgba(223,154,62,0.18),transparent)]" />
-      <div role="img" aria-label={label} className="card relative overflow-hidden p-6 md:p-7">
+      <div role="img" aria-label={label} className="card relative overflow-hidden p-5 shadow-[0_24px_60px_-28px_rgba(6,29,62,0.35)] md:p-7">
         {children}
       </div>
     </div>
@@ -28,10 +26,10 @@ const Mono = ({ children, className = '' }: { children: ReactNode; className?: s
 /** Floating notification card, like the ones in the hero film. */
 function Toast({ title, sub, tone, className = '' }: { title: string; sub: string; tone: string; className?: string }) {
   return (
-    <div className={`absolute z-10 hidden items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[0_20px_44px_-16px_rgba(6,29,62,0.4)] sm:flex ${className}`}>
+    <div className={`absolute z-10 hidden items-center gap-3 rounded-2xl bg-surface px-4 py-3 shadow-[0_20px_44px_-16px_rgba(6,29,62,0.4)] sm:flex ${className}`}>
       <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tone }} />
       <div>
-        <p className="text-sm font-extrabold">{title}</p>
+        <p className="text-sm font-bold">{title}</p>
         <p className="text-xs text-muted">{sub}</p>
       </div>
     </div>
@@ -51,21 +49,21 @@ export function DashPanel() {
     <div className="relative">
       <PanelShell label="Illustration of the Aku dashboard: takings, outstanding payments, collections and recalls due">
         <Mono>Tuesday 24 November</Mono>
-        <p className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em]">Good morning, Ruth</p>
+        <p className="mt-1.5 text-2xl font-bold tracking-[-0.02em]">Good morning, Ruth</p>
         <p className="mt-1 text-sm text-muted">9 ready to collect · 38 recalls overdue</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
           {tiles.map(([k, v, s], i) => (
             <div
               key={k}
-              className={`rounded-2xl p-4 ${i === 0 ? 'bg-navy text-white shadow-[0_14px_30px_-12px_rgba(6,29,62,0.6)] dark:bg-[#123266]' : 'border border-line bg-surface-muted'}`}
+              className={`rounded-xl p-4 ${i === 0 ? 'bg-navy text-white shadow-[0_14px_30px_-12px_rgba(6,29,62,0.6)] dark:bg-[#123266]' : 'bg-surface-muted'}`}
             >
               <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${i === 0 ? 'text-[#f0b866]' : 'text-subtle'}`}>{k}</span>
-              <p className="mt-2 text-[26px] font-extrabold leading-none tracking-[-0.03em]">{v}</p>
+              <p className="mt-2 text-[26px] font-bold leading-none tracking-[-0.03em]">{v}</p>
               <p className={`mt-1.5 text-xs ${i === 0 ? 'text-white/70' : 'text-muted'}`}>{s}</p>
             </div>
           ))}
         </div>
-        <div className="mt-5 divide-y divide-line rounded-2xl border border-line">
+        <div className="mt-5 divide-y divide-line rounded-2xl bg-surface-muted">
           {[
             ['Olivia Robinson', 'Test ready · 10:40', '#e0a030'],
             ['Lily Hussain', 'Arrived · 11:02', '#35a05a'],
@@ -106,7 +104,7 @@ export function SeqPanel() {
   return (
     <PanelShell label="Illustration of a recall sequence: WhatsApp, text, email, then a letter, ending when the patient books">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-xl font-extrabold tracking-[-0.015em]">Sandra Achebe</p>
+        <p className="text-xl font-bold tracking-[-0.015em]">Sandra Achebe</p>
         <Mono>Annual sight test · due 2 Nov</Mono>
       </div>
       <div className="relative mt-6 space-y-3">
@@ -119,7 +117,7 @@ export function SeqPanel() {
             <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface" style={{ color: s.tone }}>
               <Icon name={s.icon} className="h-[18px] w-[18px]" />
             </span>
-            <div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 rounded-xl border border-line bg-surface-muted px-4 py-2.5">
+            <div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 rounded-xl bg-surface-muted px-4 py-2.5">
               <span className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-subtle">{s.day}</span>
                 <span className="font-bold">{s.what}</span>
@@ -131,7 +129,7 @@ export function SeqPanel() {
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#35a05a]/10 px-4 py-3 ring-1 ring-[#35a05a]/30">
         <span className="flex items-center gap-3 font-bold">
-          <span className="rounded-full bg-[#23804a] px-2.5 py-1 text-xs font-extrabold text-white">Booked</span>
+          <span className="rounded-full bg-[#23804a] px-2.5 py-1 text-xs font-bold text-white">Booked</span>
           Wed 25 Nov, 09:30
         </span>
         <Mono>Sequence ended</Mono>
@@ -153,7 +151,7 @@ export function CallPanel() {
   return (
     <PanelShell label="Illustration of a call answered by Aku: the caller asks to book, Aku takes a message and emails the team">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-3 text-lg font-extrabold">
+        <p className="flex items-center gap-3 text-lg font-bold">
           <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft">
             <img src="/aku/aku-icon-colour.svg" alt="" width={392} height={328} className="h-5 w-auto dark:hidden" />
             <img src="/aku/aku-icon-reversed.svg" alt="" width={392} height={328} className="hidden h-5 w-auto dark:block" />
@@ -168,7 +166,7 @@ export function CallPanel() {
           <div key={i} className={`flex ${who === 'Aku' ? 'justify-end' : ''}`}>
             <div
               className={`max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-snug ${
-                who === 'Aku' ? 'rounded-br-md bg-accent text-white dark:text-navy' : 'rounded-bl-md border border-line bg-surface-muted'
+                who === 'Aku' ? 'rounded-br-md bg-accent text-white dark:text-navy' : 'rounded-bl-md bg-surface-muted'
               }`}
             >
               <span className={`mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${who === 'Aku' ? 'text-white dark:text-navy' : 'text-subtle'}`}>
@@ -205,7 +203,7 @@ export function StatusPanel() {
       <Mono>Statuses in the diary</Mono>
       <div className="mt-5 space-y-2.5">
         {statuses.map(([what, when, tone]) => (
-          <div key={what} className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface-muted py-3 pl-3 pr-4">
+          <div key={what} className="flex items-center justify-between gap-4 rounded-xl bg-surface-muted py-3 pl-3 pr-4">
             <span className="flex items-center gap-3 font-bold">
               <span className="h-8 w-1.5 rounded-full" style={{ background: tone }} />
               {what}
@@ -229,7 +227,7 @@ export function MigrationPanel() {
           ['Records', 'Clinical history', 'file'],
           ['Recalls', 'Due dates and categories', 'refresh'],
         ].map(([what, detail, icon]) => (
-          <div key={what} className="flex items-center gap-4 rounded-xl border border-line bg-surface-muted px-4 py-3">
+          <div key={what} className="flex items-center gap-4 rounded-xl bg-surface-muted px-4 py-3">
             <span className="icon-tile !h-10 !w-10">
               <Icon name={icon as IconName} className="h-5 w-5" />
             </span>

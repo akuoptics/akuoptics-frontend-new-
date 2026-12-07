@@ -24,7 +24,7 @@ export const mobileExtraLinks: [label: string, href: string][] = [
   ['About', '/about'],
 ];
 
-export const footerBlurb = 'AI-native practice management for independent opticians. Built in Manchester.';
+export const footerBlurb = 'AI-native practice management for independent opticians.';
 export const footerColumns: { title: string; links: [label: string, href: string][] }[] = [
   {
     title: 'Product',
@@ -62,4 +62,4 @@ export type IconName =
   | 'arrow' | 'check' | 'calendar' | 'eye' | 'spark' | 'refresh' | 'play' | 'plus' | 'shield' | 'menu' | 'sun' | 'moon'
   | 'users' | 'phone' | 'academy' | 'chart' | 'megaphone' | 'clipboard' | 'lock' | 'server' | 'trash' | 'layers'
   | 'mail' | 'box' | 'receipt' | 'lens' | 'file' | 'grid' | 'x' | 'dash' | 'search' | 'clock' | 'pound' | 'ear'
-  | 'database' | 'message' | 'tag' | 'download' | 'external';
+  | 'database' | 'message' | 'tag' | 'download' | 'external' | 'chevron';

@@ -11,33 +11,38 @@
 :root {
   color-scheme: light;
   --page: #ffffff;
-  --page-alt: #f4f7fc;
-  --ink: #061d3e;
-  --muted: #4b5b74;
-  --subtle: #5d6b82; /* 5:1 or better on every light surface */
+  --page-alt: #f5f8fc; /* a lighter step of the brand Blue Tint */
+  --ink: #061d3e; /* Aku Navy */
+  --muted: #3f4856; /* brand Body Text */
+  --subtle: #55606e; /* brand Meta Text, 6:1 on white */
   --accent: #1f63e0; /* the hero's highlight blue */
-  --accent-soft: #e9f1fe;
+  --accent-soft: #eaf1fd;
+  --slate: #3b5680; /* brand Slate: icons and quiet links */
+  --tint: #e7eef8; /* brand Blue Tint: icon tiles */
   --gold: #df9a3e;
   --gold-ink: #a8651a; /* gold that is readable as text on white */
-  --line: #e4eaf3;
-  --line-strong: #cfd9e8;
+  --line: #e5eaf1;
+  --line-strong: #d3dce8;
   --outline: #b9c6da;
   --surface: #ffffff;
-  --surface-muted: #f6f8fc;
+  --surface-muted: #f7f9fc;
   --chip: #eef3fb;
-  --card-shadow: 0 1px 2px rgba(6, 29, 62, 0.04), 0 14px 34px -14px rgba(6, 29, 62, 0.16);
-  --card-shadow-hover: 0 1px 2px rgba(6, 29, 62, 0.05), 0 26px 50px -18px rgba(31, 99, 224, 0.28);
+  /* cards have no outline, so the shadow alone lifts them off the white page */
+  --card-shadow: 0 1px 3px rgba(6, 29, 62, 0.06), 0 12px 32px -14px rgba(6, 29, 62, 0.2);
+  --card-shadow-hover: 0 1px 2px rgba(6, 29, 62, 0.05), 0 18px 40px -18px rgba(6, 29, 62, 0.22);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
   --page: #040f24;
-  --page-alt: #061631;
+  --page-alt: #071731;
   --ink: #ffffff;
-  --muted: #a8b6cc;
+  --muted: #b3c0d3;
   --subtle: #8d9fb9; /* 6:1 on dark surfaces */
   --accent: #6fa8ff;
   --accent-soft: rgba(111, 168, 255, 0.12);
+  --slate: #a9c2e6;
+  --tint: rgba(111, 168, 255, 0.12);
   --gold-ink: #f0b866;
   --line: #142a4b;
   --line-strong: #1e3a63;
@@ -45,8 +50,8 @@
   --surface: #0a1a35;
   --surface-muted: #08172f;
   --chip: #0f2447;
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 22px 44px -20px rgba(0, 0, 0, 0.7);
-  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 26px 60px -20px rgba(31, 99, 224, 0.45);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 54px -22px rgba(31, 99, 224, 0.4);
 }
 
 @theme inline {
@@ -68,6 +73,8 @@
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-chip: var(--chip);
+  --color-slate: var(--slate);
+  --color-tint: var(--tint);
   --color-navy: #061d3e;
 }
 
@@ -85,6 +92,9 @@
     background: var(--page);
     color: var(--ink);
     font-family: var(--font-hanken), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
   }
   :target {
     scroll-margin-top: 24px;
@@ -100,53 +110,34 @@
    Shared building blocks, in the hero's language.
    ========================================================================== */
 @layer components {
-  /* Small mono label above a heading, with a gold-to-blue tick. */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-plex), ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .eyebrow::before {
-    content: '';
-    width: 20px;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--gold), var(--accent));
-  }
-  .eyebrow-plain::before {
-    display: none;
-  }
-
+  /*
+   * Type follows the brand book's hierarchy: Hanken Grotesk 700 for headings
+   * (800 is kept for the hero), 600 for card titles, 400 for body.
+   */
   .display-1 {
-    font-weight: 800;
-    font-size: clamp(40px, 6vw, 82px);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .display-2 {
-    font-weight: 800;
-    font-size: clamp(32px, 4.3vw, 58px);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    font-size: clamp(28px, 3.3vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
   .display-3 {
-    font-weight: 800;
-    font-size: clamp(24px, 2.3vw, 32px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   .lead {
-    font-size: clamp(17px, 1.3vw, 20px);
-    line-height: 1.6;
+    font-size: clamp(17px, 1.25vw, 19px);
+    line-height: 1.65;
     color: var(--muted);
     text-wrap: pretty;
   }
@@ -155,7 +146,41 @@
     color: var(--accent);
   }
   [data-theme='dark'] .hl {
-    text-shadow: 0 0 28px rgba(111, 168, 255, 0.45), 0 0 70px rgba(31, 99, 224, 0.35);
+    text-shadow: 0 0 28px rgba(111, 168, 255, 0.35);
+  }
+
+  /* Section label: a small soft pill above a heading, in sentence case. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .night .eyebrow {
+    background: rgba(111, 168, 255, 0.14);
+    color: #9cc3ff;
+    box-shadow: inset 0 0 0 1px rgba(111, 168, 255, 0.25);
+  }
+  /* Small quiet label (replaces the old mono caps). */
+  .label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--subtle);
   }
 
   /* Buttons: gold primary and outlined ghost, matching the hero. */
@@ -209,6 +234,38 @@
   .btn-ghost-night:hover {
     border-color: var(--gold);
   }
+  /* Body buttons, as the brand book shows them: navy primary, quiet secondary, 10px corners. */
+  .btn-primary,
+  .btn-secondary {
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .btn-primary {
+    background: #061d3e;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(6, 29, 62, 0.2), 0 10px 22px -12px rgba(6, 29, 62, 0.55);
+  }
+  .btn-primary:hover {
+    background: #0c2b57;
+    box-shadow: 0 1px 2px rgba(6, 29, 62, 0.2), 0 16px 30px -14px rgba(6, 29, 62, 0.6);
+  }
+  [data-theme='dark'] .btn-primary {
+    background: #ffffff;
+    color: #061d3e;
+  }
+  [data-theme='dark'] .btn-primary:hover {
+    background: #e7eef8;
+  }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 2px rgba(6, 29, 62, 0.05);
+  }
+  .btn-secondary:hover {
+    box-shadow: inset 0 0 0 1px var(--outline), 0 8px 20px -12px rgba(6, 29, 62, 0.25);
+  }
   .btn-sm {
     min-height: 44px;
     padding: 0 20px;
@@ -221,7 +278,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     text-decoration: none;
   }
@@ -234,30 +291,137 @@
 
   .card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 16px;
     box-shadow: var(--card-shadow);
   }
   .card-hover {
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
   }
   .card-hover:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: var(--card-shadow-hover);
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
   }
 
-  /* Icon tile used on feature cards. */
+  /* Icon tile, as in the app: outline icon on a Blue Tint tile with 11px corners. */
   .icon-tile {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
     color: var(--accent);
-    background: var(--accent-soft);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+    background: var(--tint);
+  }
+
+  /*
+   * Inset panel: an "alt" section drawn as a large rounded block with a margin
+   * round it, instead of a full-width stripe.
+   */
+  .panel {
+    border-radius: 28px;
+    background: var(--page-alt);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  @media (min-width: 50rem) {
+    .panel {
+      border-radius: 36px;
+    }
+  }
+
+  /* Stage: the soft backdrop a product screen sits on. */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    border-radius: 24px;
+    background:
+      radial-gradient(80% 70% at 15% 10%, rgba(31, 99, 224, 0.12), transparent 70%),
+      radial-gradient(60% 60% at 90% 95%, rgba(223, 154, 62, 0.12), transparent 70%),
+      linear-gradient(180deg, #eef4fd 0%, #f6f9fd 100%);
+    box-shadow: inset 0 0 0 1px rgba(31, 99, 224, 0.08);
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: linear-gradient(rgba(6, 29, 62, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 29, 62, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(75% 75% at 50% 45%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(75% 75% at 50% 45%, #000 20%, transparent 80%);
+  }
+  .panel .stage {
+    background:
+      radial-gradient(80% 70% at 15% 10%, rgba(31, 99, 224, 0.12), transparent 70%),
+      radial-gradient(60% 60% at 90% 95%, rgba(223, 154, 62, 0.12), transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, #f9fbfe 100%);
+  }
+  [data-theme='dark'] .stage,
+  [data-theme='dark'] .panel .stage {
+    background:
+      radial-gradient(80% 70% at 15% 10%, rgba(31, 99, 224, 0.3), transparent 70%),
+      radial-gradient(60% 60% at 90% 95%, rgba(223, 154, 62, 0.14), transparent 70%),
+      linear-gradient(180deg, #0a1d3c 0%, #071630 100%);
+    box-shadow: inset 0 0 0 1px rgba(111, 168, 255, 0.14);
+  }
+  [data-theme='dark'] .stage::before {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+  @media (min-width: 50rem) {
+    .stage {
+      border-radius: 28px;
+    }
+  }
+
+  /* Phones: the product card stands on its own, without a second frame round it. */
+  @media (max-width: 639px) {
+    .stage,
+    .panel .stage,
+    [data-theme='dark'] .stage,
+    [data-theme='dark'] .panel .stage {
+      padding: 0 !important;
+      background: none;
+      box-shadow: none;
+    }
+    .stage::before {
+      display: none;
+    }
+  }
+
+  /* Top of every inner page: a soft blue wash with a faint grid. */
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgba(31, 99, 224, 0.13), transparent 75%),
+      radial-gradient(35% 40% at 85% 20%, rgba(223, 154, 62, 0.1), transparent 75%),
+      linear-gradient(180deg, #f2f6fd 0%, var(--page) 100%);
+  }
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(rgba(6, 29, 62, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 29, 62, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(60% 70% at 50% 20%, #000 10%, transparent 80%);
+    mask-image: radial-gradient(60% 70% at 50% 20%, #000 10%, transparent 80%);
+  }
+  [data-theme='dark'] .page-hero::before {
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgba(31, 99, 224, 0.35), transparent 75%),
+      radial-gradient(35% 40% at 85% 20%, rgba(223, 154, 62, 0.12), transparent 75%),
+      linear-gradient(180deg, #061633 0%, var(--page) 100%);
+  }
+  [data-theme='dark'] .page-hero::after {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   }
 
   /* Always-dark panel (the hero's night look), used in both themes. */
@@ -364,23 +528,25 @@
    ========================================================================== */
 .screen {
   position: relative;
-  border-radius: clamp(18px, 2.4vw, 34px);
-  padding: clamp(6px, 0.9vw, 13px);
-  background: linear-gradient(180deg, #1b2535 0%, #0c1422 100%);
+  border-radius: clamp(14px, 1.6vw, 22px);
+  padding: clamp(5px, 0.6vw, 8px);
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
   box-shadow:
-    0 0 0 1px rgba(6, 29, 62, 0.12),
-    0 40px 80px -30px rgba(6, 29, 62, 0.45),
-    0 18px 36px -18px rgba(6, 29, 62, 0.3);
+    0 0 0 1px rgba(6, 29, 62, 0.08),
+    0 30px 70px -30px rgba(6, 29, 62, 0.35),
+    0 12px 28px -16px rgba(6, 29, 62, 0.18);
 }
 .screen img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: clamp(12px, 1.6vw, 22px);
+  border-radius: clamp(10px, 1.1vw, 15px);
+  box-shadow: 0 0 0 1px rgba(6, 29, 62, 0.06);
 }
 /* Dark mode: the glowing blue and gold rim from the hero's iPad. */
 [data-theme='dark'] .screen,
 .night .screen {
+  background: linear-gradient(180deg, #1b2535 0%, #0c1422 100%);
   box-shadow:
     0 0 0 1px rgba(111, 168, 255, 0.18),
     0 40px 90px -30px rgba(0, 0, 0, 0.8);
@@ -471,20 +637,20 @@
 }
 .legal-prose h2 {
   font-size: clamp(24px, 2.2vw, 30px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 .legal-prose h3 {
   margin-top: 32px;
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .legal-prose p,
 .legal-prose ul,
 .legal-prose address {
   margin-top: 16px;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.75;
   color: var(--muted);
 }
@@ -506,7 +672,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--accent));
+  background: var(--accent);
 }
 .legal-prose strong {
   color: var(--ink);
@@ -523,7 +689,6 @@
   padding: 18px 22px;
   border-radius: 16px;
   background: var(--surface-muted);
-  border: 1px solid var(--line);
   color: var(--ink);
 }
 
@@ -536,7 +701,7 @@
 .article-prose h2 {
   margin-top: 52px;
   font-size: clamp(24px, 2.3vw, 32px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -545,12 +710,19 @@
 }
 .article-prose p,
 .article-prose li {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.75;
   color: var(--muted);
 }
+@media (min-width: 50rem) {
+  .article-prose p,
+  .article-prose li {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+}
 .article-prose > p:first-child {
-  font-size: 21px;
+  font-size: clamp(19px, 1.6vw, 21px);
   line-height: 1.65;
   color: var(--ink);
   font-weight: 500;
@@ -578,7 +750,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--accent));
+  background: var(--accent);
 }
 .article-prose ol {
   counter-reset: step;
@@ -601,9 +773,8 @@
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
-  font-family: var(--font-plex), monospace;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .article-prose a {
   color: var(--accent);
