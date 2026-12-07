@@ -9,7 +9,6 @@ export default function ClinicalRecordsPage() {
   return (
     <FeaturePage
       crumbs={pageInfo('/features/clinical-records').crumbs}
-      eyebrow="Clinical records"
       title={
         <>
           Clinical records your optometrists <span className="hl">can sign off.</span>
@@ -18,7 +17,6 @@ export default function ClinicalRecordsPage() {
       lead="Every record type on the patient file, newest first, with a history behind each one."
       blocks={[
         {
-          eyebrow: 'Record types',
           title: (
             <>
               One file. <span className="hl">Every visit.</span>
@@ -36,7 +34,6 @@ export default function ClinicalRecordsPage() {
           ),
         },
         {
-          eyebrow: 'Sign off',
           title: (
             <>
               Locked when <span className="hl">it is done.</span>
@@ -47,7 +44,6 @@ export default function ClinicalRecordsPage() {
           visual: <DashPanel />,
         },
         {
-          eyebrow: 'What happens next',
           title: (
             <>
               Straight through <span className="hl">to dispensing.</span>

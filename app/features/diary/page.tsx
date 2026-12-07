@@ -9,7 +9,6 @@ export default function DiaryPage() {
   return (
     <FeaturePage
       crumbs={pageInfo('/features/diary').crumbs}
-      eyebrow="Diary"
       title={
         <>
           The optician&apos;s diary that <span className="hl">shows the whole week.</span>
@@ -19,7 +18,6 @@ export default function DiaryPage() {
       intro={<DiaryHeroShot />}
       blocks={[
         {
-          eyebrow: 'Views',
           title: (
             <>
               Day, week <span className="hl">and month.</span>
@@ -30,7 +28,6 @@ export default function DiaryPage() {
           visual: <StatusPanel />,
         },
         {
-          eyebrow: 'On the day',
           title: (
             <>
               Know who <span className="hl">is waiting.</span>
@@ -41,7 +38,6 @@ export default function DiaryPage() {
           visual: <DashPanel />,
         },
         {
-          eyebrow: 'Looking ahead',
           title: (
             <>
               It watches <span className="hl">the next 48 hours.</span>

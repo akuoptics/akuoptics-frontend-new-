@@ -8,7 +8,6 @@ export default function GuidesPage() {
   return (
     <PageShell
       crumbs={pageInfo('/guides').crumbs}
-      eyebrow="Guides"
       title={
         <>
           Plain guides for <span className="hl">practice owners.</span>

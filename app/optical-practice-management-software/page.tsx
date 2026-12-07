@@ -10,7 +10,6 @@ export default function PillarPage() {
   return (
     <PageShell
       crumbs={pageInfo('/optical-practice-management-software').crumbs}
-      eyebrow="Optical practice management software"
       title={
         <>
           Practice management software built for <span className="hl">independent opticians.</span>
@@ -24,7 +23,6 @@ export default function PillarPage() {
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="What it covers"
             title={
               <>
                 One system for <span className="hl">the whole practice.</span>
@@ -47,7 +45,6 @@ export default function PillarPage() {
       <Band>
         <div data-reveal>
           <SectionHeading
-            eyebrow="Before you choose"
             title={
               <>
                 Six questions to ask <span className="hl">any supplier.</span>

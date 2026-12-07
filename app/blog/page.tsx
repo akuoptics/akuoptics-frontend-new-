@@ -8,7 +8,6 @@ export default function BlogPage() {
   return (
     <PageShell
       crumbs={pageInfo('/blog').crumbs}
-      eyebrow="Blog"
       title={
         <>
           On running an <span className="hl">independent practice.</span>

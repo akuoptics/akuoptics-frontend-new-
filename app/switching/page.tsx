@@ -10,7 +10,6 @@ export default function SwitchingPage() {
   return (
     <PageShell
       crumbs={pageInfo('/switching').crumbs}
-      eyebrow="Switching"
       title={
         <>
           We move your data. <span className="hl">Free.</span>
@@ -22,7 +21,6 @@ export default function SwitchingPage() {
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="How it goes"
             title={
               <>
                 Three steps. <span className="hl">None of them yours to worry about.</span>
@@ -35,7 +33,6 @@ export default function SwitchingPage() {
 
       <Band>
         <Split
-          eyebrow="Before you commit"
           title={
             <>
               See it working <span className="hl">before you set anything up.</span>

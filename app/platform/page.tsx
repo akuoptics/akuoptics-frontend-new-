@@ -9,7 +9,6 @@ export default function PlatformPage() {
   return (
     <PageShell
       crumbs={pageInfo('/platform').crumbs}
-      eyebrow="The platform"
       title={
         <>
           One record. From sight test to <span className="hl">collection.</span>
@@ -21,7 +20,6 @@ export default function PlatformPage() {
     >
       <Band alt>
         <Split
-          eyebrow="Diary"
           title={
             <>
               The whole week, <span className="hl">one screen.</span>
@@ -37,7 +35,6 @@ export default function PlatformPage() {
       <Band>
         <Split
           flip
-          eyebrow="Clinical"
           title={
             <>
               Every record, <span className="hl">signed off.</span>
@@ -52,7 +49,6 @@ export default function PlatformPage() {
 
       <Band alt>
         <Split
-          eyebrow="Dispensing and till"
           title={
             <>
               From the prescription <span className="hl">to the collection.</span>
@@ -68,7 +64,6 @@ export default function PlatformPage() {
       <Band>
         <div data-reveal>
           <SectionHeading
-            eyebrow="Also in Core"
             title={
               <>
                 Everything else <span className="hl">a practice runs on.</span>
@@ -89,9 +84,9 @@ export default function PlatformPage() {
             { icon: 'clipboard', title: 'Tasks', text: 'Jobs for the team, tracked to done.' },
           ]}
         />
-        <ArrowLink href="/pricing" className="mt-10">
-          See everything in Core
-        </ArrowLink>
+        <div className="mt-10 text-center">
+          <ArrowLink href="/pricing">See everything in Core</ArrowLink>
+        </div>
       </Band>
 
       <Closing title="See it running a practice like yours." text="Your trial starts with a full sample practice: patients, clinics, takings and stock." />

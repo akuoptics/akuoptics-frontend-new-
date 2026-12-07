@@ -80,7 +80,7 @@ const base: PageInfo[] = [
   },
   { path: '/guides', title: 'Optical Practice Guides: GOS, DSPT and GDPR | Aku Optics', description: 'Plain guides for UK optical practice owners and managers: GOS claims, the DSPT, ICO registration and UK GDPR.', keyword: 'guides for optical practices', crumbs: [{ name: 'Guides' }] },
   { path: '/blog', title: 'Blog: Running an Independent Optical Practice | Aku Optics', description: 'Articles on recalls, missed calls and growing an independent optical practice.', keyword: 'optical practice blog', crumbs: [{ name: 'Blog' }] },
-  { path: '/about', title: 'About Aku Optics | Built in Manchester for Independents', description: 'Why Aku Optics exists: practice management software built for UK independent opticians.', keyword: 'Aku Optics', crumbs: [{ name: 'About' }] },
+  { path: '/about', title: 'About Aku Optics | Software for Independent Opticians', description: 'Why Aku Optics exists: practice management software built for UK independent opticians.', keyword: 'Aku Optics', crumbs: [{ name: 'About' }] },
   {
     path: '/security',
     title: 'Security and Patient Data | Aku Optics',

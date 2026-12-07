@@ -1,19 +1,23 @@
 import { FaqSection } from '@/components/faq';
+import { Fold } from '@/components/fold';
 import { Hero } from '@/components/hero';
 import { Stats } from '@/components/home/stats';
+import { Icon } from '@/components/icon';
 import { CallPanel, DashPanel, SeqPanel } from '@/components/panels';
 import { CorePriceCard } from '@/components/price-card';
+import type { IconName } from '@/components/site';
 import { Ticker } from '@/components/ticker';
-import { ArrowLink, Band, CardGrid, Closing, SectionHeading, Split, VsRows, lead } from '@/components/ui';
+import { ArrowLink, Band, CardGrid, Closing, Eyebrow, SectionHeading, Split, Stage, Ticks, VsRows, lead } from '@/components/ui';
 import { pageMetadata } from '@/content/pages';
 import { switchSteps } from '@/content/snippets';
 import { JsonLd, organizationLd, softwareLd, websiteLd } from '@/components/structured-data';
 
 export const metadata = pageMetadata('/');
 
-const teamCards = [
+const teamCards: { tag: string; icon: IconName; quote: string; dark?: boolean; cols: { h: string; items: string[] }[] }[] = [
   {
     tag: 'For your practice team',
+    icon: 'users',
     quote: '“Will it make the day easier?”',
     cols: [
       { h: 'Front of house', items: ['Diary and live queue', 'Reminders by WhatsApp, text and email', 'Till and receipts', 'Ready for collection list'] },
@@ -22,7 +26,9 @@ const teamCards = [
   },
   {
     tag: 'For owners and practice managers',
+    icon: 'chart',
     quote: '“Will it bring patients back?”',
+    dark: true,
     cols: [
       { h: 'See the practice', items: ['Takings and what is outstanding, today', 'Recalls due and overdue', 'Every branch from head office', 'An audit log of who did what'] },
       { h: 'Grow it', items: ['Recalls worked every day', 'Adverts run for you', 'Compliance tracked', 'Staff training in the system'] },
@@ -30,10 +36,10 @@ const teamCards = [
   },
 ];
 
-const aiCards = [
-  { tag: 'Talks · AI Front Desk', title: 'The phone gets answered.', text: 'Aku picks up, takes a message and puts callers through to your team.' },
-  { tag: 'Listens · AI Notes', title: 'The record gets drafted.', text: 'With the patient’s consent, Aku drafts the notes. The optometrist checks them and signs them off.' },
-  { tag: 'Never tires · Recalls', title: 'The list gets worked.', text: 'Every overdue patient, every day, on the channel they answer.' },
+const aiCards: { tag: string; icon: IconName; title: string; text: string }[] = [
+  { tag: 'AI Front Desk', icon: 'phone', title: 'The phone gets answered.', text: 'Aku picks up, takes a message and puts callers through to your team.' },
+  { tag: 'AI Notes', icon: 'file', title: 'The record gets drafted.', text: 'With the patient’s consent, Aku drafts the notes. The optometrist checks them and signs them off.' },
+  { tag: 'Recalls', icon: 'refresh', title: 'The list gets worked.', text: 'Every overdue patient, every day, on the channel they answer.' },
 ];
 
 export default function Home() {
@@ -45,17 +51,17 @@ export default function Home() {
         <Ticker />
         <Stats
           items={[
-            { value: '4', label: 'ways to reach a patient: WhatsApp, text, email and letter' },
-            { value: '£0', label: 'to move your patients and records across' },
-            { value: '14 days', label: 'to try it on demo data before you pay' },
-            { value: '0', label: 'contracts. Pay monthly, leave when you like' },
+            { value: '4', label: 'ways to reach a patient: WhatsApp, text, email and letter', icon: 'message' },
+            { value: '£0', label: 'to move your patients and records across', icon: 'database' },
+            { value: '14 days', label: 'to try it on demo data before you pay', icon: 'calendar' },
+            { value: 'Zero', label: 'contracts. Pay monthly, leave when you like', icon: 'spark' },
           ]}
         />
 
         <Band>
           <div data-reveal>
             <SectionHeading
-              eyebrow="The problem"
+              eyebrow="Why Aku"
               title={
                 <>
                   A patient file does not <span className="hl">fill a diary.</span>
@@ -118,7 +124,7 @@ export default function Home() {
         <Band alt>
           <div data-reveal>
             <SectionHeading
-              eyebrow="For the whole practice"
+              eyebrow="The whole practice"
               title={
                 <>
                   Front of house to <span className="hl">head office.</span>
@@ -126,19 +132,32 @@ export default function Home() {
               }
             />
           </div>
-          <div data-reveal className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div data-reveal className="mt-10 grid gap-4 md:mt-14 md:gap-5 lg:grid-cols-2">
             {teamCards.map(card => (
-              <div key={card.tag} data-reveal-item className="card card-hover p-8 md:p-10">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">{card.tag}</p>
-                <p className="mt-4 text-[clamp(24px,2.2vw,30px)] font-extrabold tracking-[-0.02em]">{card.quote}</p>
-                <div className="mt-8 grid gap-8 sm:grid-cols-2">
+              <div
+                key={card.tag}
+                data-reveal-item
+                className={`rounded-[20px] p-6 max-md:text-center md:rounded-[24px] md:p-10 ${
+                  card.dark ? 'night shadow-[0_30px_60px_-30px_rgba(6,29,62,0.6)]' : 'card'
+                }`}
+              >
+                <div className="flex items-center gap-3 max-md:flex-col max-md:gap-2.5">
+                  <span className={`icon-tile !h-10 !w-10 ${card.dark ? '!bg-white/10 !text-[#9cc3ff]' : ''}`}>
+                    <Icon name={card.icon} className="h-5 w-5" />
+                  </span>
+                  <p className={`text-sm font-semibold ${card.dark ? 'text-[#b7c6dc]' : 'text-subtle'}`}>{card.tag}</p>
+                </div>
+                <p className="mt-4 text-[22px] font-bold leading-snug tracking-[-0.02em] md:mt-5 md:text-[28px]">{card.quote}</p>
+                {/* phones: the lists fold away behind "What it covers" */}
+                <Fold variant="pill" className="mt-5" label="what it covers" head={<span className="text-[15px] font-semibold md:hidden">What it covers</span>}>
+                <div className={`grid gap-6 pt-5 sm:grid-cols-2 md:mt-8 md:border-t md:pt-8 ${card.dark ? 'border-white/10' : 'border-line'}`}>
                   {card.cols.map(col => (
                     <div key={col.h}>
-                      <h3 className="font-extrabold">{col.h}</h3>
-                      <ul className="mt-4 space-y-2.5 text-[15px] text-muted">
+                      <h3 className="font-semibold">{col.h}</h3>
+                      <ul className={`mt-3 space-y-2.5 text-[15px] ${card.dark ? 'text-[#c9d6ea]' : 'text-muted'}`}>
                         {col.items.map(i => (
-                          <li key={i} className="flex gap-2.5">
-                            <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-gold to-accent" />
+                          <li key={i} className="flex gap-2.5 max-md:justify-center">
+                            <Icon name="check" className={`mt-1 h-4 w-4 shrink-0 ${card.dark ? 'text-[#8fc0ff]' : 'text-accent'}`} />
                             {i}
                           </li>
                         ))}
@@ -146,38 +165,42 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
+                </Fold>
               </div>
             ))}
           </div>
         </Band>
 
         <Band>
-          <div data-reveal>
-            <SectionHeading
-              eyebrow="AI, built in"
-              title={
-                <>
-                  Aku listens, talks and <span className="hl">never tires.</span>
-                </>
-              }
-              lead={<p>Aku takes on the phone, the diary watching and the recalls. It never gives advice about eyes.</p>}
-            />
-          </div>
-          <div data-reveal className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="space-y-4">
-              {aiCards.map(c => (
-                <div key={c.tag} data-reveal-item className="card card-hover p-6">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{c.tag}</p>
-                  <h3 className="mt-3 text-xl font-extrabold tracking-[-0.015em]">{c.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{c.text}</p>
-                </div>
-              ))}
+          <div data-reveal className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+            <div className="max-lg:mx-auto max-lg:max-w-2xl max-lg:text-center">
+              <Eyebrow className="mb-5">AI that works the practice</Eyebrow>
+              <h2 className="display-2">
+                Aku listens, talks and <span className="hl">never tires.</span>
+              </h2>
+              <p className="lead mt-5 max-w-xl max-lg:mx-auto">Aku takes on the phone, the diary watching and the recalls. It never gives advice about eyes.</p>
+              <ul className="mt-8 space-y-3">
+                {aiCards.map(c => (
+                  <li key={c.tag} data-reveal-item className="card flex gap-4 p-4 max-lg:flex-col max-lg:items-center max-lg:gap-2.5 max-lg:text-center md:p-5 lg:items-start">
+                    <span className="icon-tile !h-10 !w-10 shrink-0">
+                      <Icon name={c.icon} className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="label">{c.tag}</p>
+                      <h3 className="mt-0.5 text-[17px] font-semibold tracking-[-0.01em]">{c.title}</h3>
+                      <p className="mt-1 text-[15px] leading-relaxed text-muted max-md:hidden">{c.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <ArrowLink href="/ai" className="mt-8">
+                What the AI does, and what it will not
+              </ArrowLink>
             </div>
-            <CallPanel />
+            <Stage>
+              <CallPanel />
+            </Stage>
           </div>
-          <ArrowLink href="/ai" className="mt-10">
-            What the AI does, and what it will not
-          </ArrowLink>
         </Band>
 
         <Band alt>
@@ -213,27 +236,26 @@ export default function Home() {
             />
           </div>
           <CardGrid items={switchSteps} />
-          <ArrowLink href="/switching" className="mt-10">
-            How switching works
-          </ArrowLink>
+          <div className="mt-10 text-center">
+            <ArrowLink href="/switching">How switching works</ArrowLink>
+          </div>
         </Band>
 
         <Band alt>
-          <Split
-            eyebrow="Pricing"
-            title={
-              <>
+          <div data-reveal className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="max-lg:mx-auto max-lg:max-w-2xl max-lg:text-center">
+              <Eyebrow className="mb-5">Pricing</Eyebrow>
+              <h2 className="display-2">
                 One price. <span className="hl">No contract.</span>
-              </>
-            }
-            lead="Everything a practice needs to run is in Core. Add the rest when you want it."
-            link={['See everything in Core', '/pricing']}
-            visual={
-              <CorePriceCard
-                items={['Diary and recalls', 'Patient and clinical records', 'Dispensing and till', 'Stock and finance', 'Free migration', 'Messages at cost, no markup']}
-              />
-            }
-          />
+              </h2>
+              <p className="lead mt-5 max-w-lg max-lg:mx-auto">Everything a practice needs to run is in Core. Add the rest when you want it.</p>
+              <Ticks className="mt-7 max-w-md max-lg:mx-auto max-lg:justify-center" items={['No setup fee', 'No module fees', 'Free migration', 'Leave when you like']} />
+              <ArrowLink href="/pricing" className="mt-8">
+                See everything in Core
+              </ArrowLink>
+            </div>
+            <CorePriceCard items={['Diary and recalls', 'Patient and clinical records', 'Dispensing and till', 'Stock and finance', 'Free migration', 'Messages at cost, no markup']} />
+          </div>
         </Band>
 
         <FaqSection

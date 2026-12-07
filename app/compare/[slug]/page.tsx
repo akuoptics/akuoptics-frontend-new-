@@ -20,7 +20,6 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
   return (
     <PageShell
       crumbs={pageInfo(`/compare/${slug}`).crumbs}
-      eyebrow="Compare"
       title={
         <>
           Aku Optics vs <span className="hl">{c.name}.</span>
@@ -34,18 +33,17 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
       cta
     >
       <Band alt>
-        <div data-reveal className="max-w-3xl">
-          <p className="eyebrow">{c.name} in brief</p>
-          <h2 className="display-2 mt-5">
+        <div data-reveal className="mx-auto max-w-3xl text-center">
+          <h2 className="display-2">
             What <span className="hl">{c.name}</span> is.
           </h2>
-          <p className="lead mt-6">{c.summary}</p>
+          <p className="lead mt-5">{c.summary}</p>
           {c.suits && (
             <p className="lead mt-5">
               <strong className="text-ink">Who it suits.</strong> {c.suits}
             </p>
           )}
-          <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-line bg-surface px-5 py-4 text-sm text-muted">
+          <p className="mt-7 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl bg-surface px-5 py-4 shadow-[var(--card-shadow)] text-sm text-muted">
             <Icon name="search" className="h-4 w-4 text-accent" />
             Source:{' '}
             <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-accent underline underline-offset-4">
@@ -59,7 +57,6 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
       <Band>
         <div data-reveal>
           <SectionHeading
-            eyebrow="Side by side"
             title={
               <>
                 What each one <span className="hl">publishes.</span>
@@ -73,7 +70,6 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="What Aku adds"
             title={
               <>
                 The work a system of record <span className="hl">leaves to you.</span>
@@ -96,7 +92,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
         ]}
       />
 
-      <p className="mx-auto max-w-[1320px] px-6 pb-4 text-sm text-subtle md:px-12">
+      <p className="mx-auto max-w-[1240px] px-5 pb-4 text-center text-sm text-subtle sm:px-6 md:px-12">
         {c.name} is a trademark of its owner. This comparison is our own and is not endorsed by them.
       </p>
       <Closing />

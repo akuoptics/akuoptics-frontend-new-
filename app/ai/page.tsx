@@ -6,13 +6,12 @@ import { pageInfo, pageMetadata } from '@/content/pages';
 
 export const metadata = pageMetadata('/ai');
 
-const Preview = () => <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Preview</span>;
+const Preview = () => <span className="inline-flex rounded-full bg-[#df9a3e]/15 px-2.5 py-0.5 text-xs font-semibold text-gold-ink">Preview</span>;
 
 export default function AiPage() {
   return (
     <PageShell
       crumbs={pageInfo('/ai').crumbs}
-      eyebrow="AI, built in"
       title={
         <>
           Aku listens, talks and <span className="hl">never tires.</span>
@@ -23,7 +22,6 @@ export default function AiPage() {
     >
       <Band alt>
         <Split
-          eyebrow="AI Front Desk"
           title={
             <>
               The phone <span className="hl">gets answered.</span>
@@ -47,7 +45,7 @@ export default function AiPage() {
             </>
           }
         >
-          <p className="mt-6 max-w-xl rounded-2xl border border-line bg-surface p-4 text-sm leading-relaxed text-muted">
+          <p className="mt-6 max-w-xl rounded-xl max-lg:mx-auto bg-surface p-4 shadow-[var(--card-shadow)] text-sm leading-relaxed text-muted">
             It does not book appointments, quote prices or opening hours, or give any advice about eyes. UK practices only for now.
           </p>
         </Split>
@@ -56,7 +54,6 @@ export default function AiPage() {
       <Band>
         <Split
           flip
-          eyebrow="In the diary"
           title={
             <>
               It looks <span className="hl">48 hours ahead.</span>
@@ -75,7 +72,6 @@ export default function AiPage() {
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="In preview"
             title={
               <>
                 Next <span className="hl">in line.</span>

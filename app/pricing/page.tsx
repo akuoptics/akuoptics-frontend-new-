@@ -26,7 +26,6 @@ export default function PricingPage() {
   return (
     <PageShell
       crumbs={pageInfo('/pricing').crumbs}
-      eyebrow="Pricing"
       title={
         <>
           One price. <span className="hl">No contract.</span>
@@ -35,8 +34,8 @@ export default function PricingPage() {
       lead={<p>Core runs the whole practice. Add the rest when you want it.</p>}
     >
       <JsonLd data={softwareLd} />
-      <Band>
-        <div data-reveal className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+      <Band className="!pt-0 md:!pt-4">
+        <div data-reveal className="grid items-stretch gap-4 md:gap-6 lg:grid-cols-2">
           <CorePriceCard
             items={['14 days free on demo data', 'No card until you go live', 'Free migration from your current system', 'Leave when you like, and take your data']}
             actions={
@@ -50,31 +49,33 @@ export default function PricingPage() {
               </>
             }
           />
-          <div className="lg:pt-6">
-            <p className="eyebrow">In Core</p>
-            <h2 className="display-2 mt-5">
-              Everything a practice <span className="hl">runs on.</span>
-            </h2>
-            <div className="mt-10 grid gap-x-8 sm:grid-cols-2">
-              {inCore.map((col, i) => (
-                <ul key={i} className="divide-y divide-line border-y border-line sm:[&:nth-child(2)]:border-t max-sm:[&:nth-child(2)]:border-t-0">
-                  {col.map(item => (
-                    <li key={item} className="flex items-center gap-3 py-3.5 font-semibold">
-                      <Icon name="check" className="h-4 w-4 text-accent" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              ))}
+          {/* same frame as the price card, so the pair reads as one balanced set */}
+          <div className="flex flex-col overflow-hidden rounded-[24px] bg-surface shadow-[0_30px_70px_-34px_rgba(6,29,62,0.4)]">
+            <div className="flex min-h-[60px] items-center justify-between gap-4 border-b border-line bg-surface-muted px-6 py-3 md:px-9">
+              <p className="font-semibold">Included in Core</p>
+              <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">No module fees</span>
+            </div>
+            <div className="flex flex-1 flex-col p-6 max-md:text-center md:p-9">
+              <h2 className="text-balance text-[28px] font-bold leading-[1.1] tracking-[-0.025em] md:text-[36px]">
+                Everything a practice <span className="hl">runs on.</span>
+              </h2>
+              <ul className="mt-6 flex flex-wrap justify-center gap-2 md:mt-7 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-3.5">
+                {inCore.flat().map(item => (
+                  <li key={item} className="flex items-start gap-2.5 text-[14px] font-medium leading-snug max-md:rounded-full max-md:bg-chip max-md:px-3 max-md:py-1.5 md:text-[16px]">
+                    <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent max-md:hidden" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </Band>
 
       <Band alt>
-        <div data-reveal className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div data-reveal className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <SectionHeading
-            eyebrow="Add-ons"
+            align="left"
             title={
               <>
                 Add when <span className="hl">you want them.</span>
@@ -82,15 +83,15 @@ export default function PricingPage() {
             }
             lead={<p>Each one switches on inside the same system. No second login, no second supplier.</p>}
           />
-          <ul className="overflow-hidden rounded-[24px] border border-line bg-surface shadow-[var(--card-shadow)]">
+          <ul className="overflow-hidden rounded-[20px] bg-surface shadow-[var(--card-shadow)]">
             {addOns.map((a, i) => (
-              <li key={a.name} className={`flex items-center justify-between gap-6 px-6 py-5 md:px-8 ${i ? 'border-t border-line' : ''}`}>
+              <li key={a.name} className={`flex items-center justify-between gap-4 px-5 py-4 max-md:flex-col max-md:gap-1 max-md:text-center md:gap-6 md:px-8 md:py-5 ${i ? 'border-t border-line' : ''}`}>
                 <div>
-                  <p className="text-lg font-extrabold">{a.name}</p>
+                  <p className="text-[17px] font-semibold">{a.name}</p>
                   {a.note && <p className="mt-0.5 text-sm text-muted">{a.note}</p>}
                 </div>
-                <div className="text-right">
-                  <p className="whitespace-nowrap font-mono font-semibold text-gold-ink">{a.price}</p>
+                <div className="md:text-right">
+                  <p className="whitespace-nowrap font-semibold text-ink">{a.price}</p>
                   {a.priceNote && <p className="mt-0.5 text-sm text-muted">{a.priceNote}</p>}
                 </div>
               </li>
@@ -102,7 +103,6 @@ export default function PricingPage() {
       <Band>
         <div data-reveal>
           <SectionHeading
-            eyebrow="Messages"
             title={
               <>
                 Charged at cost. <span className="hl">No markup.</span>
@@ -111,8 +111,8 @@ export default function PricingPage() {
             lead={<p>You pay what the message costs us to send, and nothing on top.</p>}
           />
         </div>
-        <CardGrid items={[...messageCosts]} />
-        <Ticks className="mt-8" items={['No setup fee', 'No booking fees', 'No module fees', 'No contract']} />
+        <CardGrid layout="list" items={[...messageCosts]} />
+        <Ticks className="mt-8 justify-center" items={['No setup fee', 'No booking fees', 'No module fees', 'No contract']} />
       </Band>
 
       <FaqSection
@@ -125,9 +125,7 @@ export default function PricingPage() {
         ]}
       />
 
-      <div className="pt-20 md:pt-28">
-        <Closing />
-      </div>
+      <Closing />
     </PageShell>
   );
 }

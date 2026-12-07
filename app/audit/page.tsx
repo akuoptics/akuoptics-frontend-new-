@@ -28,7 +28,6 @@ const handling: { icon: IconName; title: string; text: string }[] = [
 export default function AuditPage() {
   return (
     <PageShell
-      eyebrow="The Sleeping Revenue Audit"
       title={
         <>
           There is money asleep in your patient file. <span className="hl">Here is roughly how much.</span>
@@ -38,11 +37,12 @@ export default function AuditPage() {
       intro={<Calculator />}
     >
       {/* step two */}
-      <section id="full-audit" className="relative bg-page-alt py-24 md:py-32">
-        <div className="mx-auto grid max-w-[1320px] gap-12 px-6 md:px-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+      <section id="full-audit" className="relative px-3 py-2 md:px-6 md:py-3">
+        <div className="panel mx-auto max-w-[1440px] py-16 md:py-24">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 sm:px-6 md:px-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div data-reveal>
             <SectionHeading
-              eyebrow="Step two"
+              align="left"
               title={
                 <>
                   Now <span className="hl">the real one.</span>
@@ -60,13 +60,13 @@ export default function AuditPage() {
             <LeadForm />
           </div>
         </div>
+        </div>
       </section>
 
       {/* what we do with it */}
-      <section className="mx-auto max-w-[1320px] px-6 py-24 md:px-12 md:py-32">
+      <section className="mx-auto max-w-[1240px] px-5 py-16 sm:px-6 md:px-12 md:py-24">
         <div data-reveal>
           <SectionHeading
-            eyebrow="What we do with it"
             title={
               <>
                 Your export, handled <span className="hl">the way you would want it handled.</span>
@@ -75,16 +75,16 @@ export default function AuditPage() {
             lead={<p>You are moving patient data to a company you have just met. Here is exactly what happens to it.</p>}
           />
         </div>
-        <ol data-reveal className="mt-14 grid gap-5 md:grid-cols-3">
+        <ol data-reveal className="mt-10 grid gap-3 md:mt-14 md:grid-cols-3 md:gap-5">
           {handling.map((h, i) => (
-            <li key={h.title} data-reveal-item className="card card-hover relative overflow-hidden p-8">
-              <span aria-hidden="true" className="absolute -right-3 -top-6 font-mono text-[110px] font-semibold leading-none text-accent/[0.07]">
+            <li key={h.title} data-reveal-item className="card card-hover relative overflow-hidden p-6 max-md:text-center md:p-8">
+              <span aria-hidden="true" className="absolute -right-3 -top-6 text-[110px] font-bold leading-none text-accent/[0.07]">
                 {i + 1}
               </span>
               <span className="icon-tile">
                 <Icon name={h.icon} className="h-6 w-6" />
               </span>
-              <h3 className="mt-6 text-xl font-extrabold tracking-[-0.015em]">{h.title}</h3>
+              <h3 className="mt-6 text-[19px] font-semibold tracking-[-0.01em]">{h.title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{h.text}</p>
             </li>
           ))}
@@ -98,16 +98,15 @@ export default function AuditPage() {
       </section>
 
       {/* what happens next */}
-      <section className="px-4 md:px-8">
-        <div data-reveal className="mx-auto max-w-[1320px] overflow-hidden rounded-[32px] border border-line bg-surface p-8 shadow-[var(--card-shadow)] md:p-16">
+      <section className="px-3 md:px-6">
+        <div data-reveal className="mx-auto max-w-[1240px] overflow-hidden rounded-[24px] bg-surface p-6 shadow-[var(--card-shadow)] md:p-16">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-            <div>
-              <p className="eyebrow">What happens next</p>
-              <h2 className="display-2 mt-5">
+            <div className="max-lg:text-center">
+              <h2 className="display-2">
                 The number argues for itself. <span className="hl">Then the agent goes and gets it.</span>
               </h2>
             </div>
-            <p className="lead border-l-2 border-gold pl-8">
+            <p className="lead max-lg:text-center lg:border-l-2 lg:border-gold lg:pl-8">
               The recall agent is switched on from day one, free for your first 90 days. If it does not book at least three times your monthly fee in exam
               revenue within ninety days, you do not pay until it does.
             </p>
@@ -115,11 +114,11 @@ export default function AuditPage() {
         </div>
       </section>
 
-      <div className="pt-24 md:pt-32">
+      <div className="pt-16 md:pt-24">
         <CtaBand
           title={
             <>
-              Rather see it <span className="text-[#6fa8ff] [text-shadow:0_0_28px_rgba(111,168,255,0.5)]">than read about it?</span>
+              Rather see it <span className="text-[#8fc0ff]">than read about it?</span>
             </>
           }
           text="Twenty minutes, your data if you want, no slides. Or run the estimate above and we will send the full audit without you having to speak to anyone."

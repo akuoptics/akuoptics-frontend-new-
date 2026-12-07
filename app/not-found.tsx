@@ -4,7 +4,6 @@ import { Button, PageShell } from '@/components/ui';
 export default function NotFound() {
   return (
     <PageShell
-      eyebrow="404"
       title={
         <>
           This page is <span className="hl">not on file.</span>

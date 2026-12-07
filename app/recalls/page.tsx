@@ -10,7 +10,6 @@ export default function RecallsPage() {
   return (
     <PageShell
       crumbs={pageInfo('/recalls').crumbs}
-      eyebrow="Recalls"
       title={
         <>
           Your recalls, <span className="hl">worked every day.</span>
@@ -22,7 +21,6 @@ export default function RecallsPage() {
       <Band alt>
         <Split
           flip
-          eyebrow="How it runs"
           title={
             <>
               Four channels. <span className="hl">One patient at a time.</span>
@@ -40,7 +38,6 @@ export default function RecallsPage() {
 
       <Band>
         <Split
-          eyebrow="Control"
           title={
             <>
               You set <span className="hl">the rules.</span>
@@ -69,7 +66,6 @@ export default function RecallsPage() {
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="What it costs to send"
             title={
               <>
                 Messages at cost. <span className="hl">No markup.</span>
@@ -77,7 +73,7 @@ export default function RecallsPage() {
             }
           />
         </div>
-        <CardGrid cols={4} items={[...messageCosts, { icon: 'file', title: 'Letter', text: 'Posted when the messages go unanswered.' }]} />
+        <CardGrid cols={4} layout="list" items={[...messageCosts, { icon: 'file', title: 'Letter', text: 'Posted when the messages go unanswered.' }]} />
       </Band>
 
       <FaqSection

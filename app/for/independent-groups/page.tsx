@@ -9,7 +9,6 @@ export default function GroupsPage() {
   return (
     <FeaturePage
       crumbs={pageInfo('/for/independent-groups').crumbs}
-      eyebrow="For independent groups"
       title={
         <>
           One view of <span className="hl">every practice.</span>
@@ -18,7 +17,6 @@ export default function GroupsPage() {
       lead="For groups with a head office and more than one door."
       blocks={[
         {
-          eyebrow: 'Head office',
           title: (
             <>
               See <span className="hl">every branch.</span>
@@ -29,7 +27,6 @@ export default function GroupsPage() {
           visual: <DashPanel />,
         },
         {
-          eyebrow: 'Numbers you can trust',
           title: (
             <>
               The same figures <span className="hl">in every practice.</span>
@@ -40,7 +37,6 @@ export default function GroupsPage() {
           visual: <StatusPanel />,
         },
         {
-          eyebrow: 'Accountability',
           title: (
             <>
               Who did what, <span className="hl">and when.</span>

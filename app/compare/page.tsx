@@ -9,7 +9,6 @@ export default function ComparePage() {
   return (
     <PageShell
       crumbs={pageInfo('/compare').crumbs}
-      eyebrow="Compare"
       title={
         <>
           How Aku compares, <span className="hl">with the sources.</span>
@@ -20,9 +19,9 @@ export default function ComparePage() {
       <Band alt>
         <div data-reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {competitorList.map(c => (
-            <Link key={c.slug} href={`/compare/${c.slug}`} data-reveal-item className="card card-hover group flex flex-col p-7">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">Checked {c.date}</span>
-              <h2 className="mt-5 text-xl font-extrabold tracking-[-0.015em]">
+            <Link key={c.slug} href={`/compare/${c.slug}`} data-reveal-item className="card card-hover group flex flex-col p-6 max-md:items-center max-md:text-center md:p-7">
+              <span className="label">Checked {c.date}</span>
+              <h2 className="mt-3 text-[19px] font-semibold tracking-[-0.01em]">
                 Aku vs <span className="transition-colors group-hover:text-accent">{c.name}</span>
               </h2>
               <p className="mt-3 flex-1 text-[17px] font-semibold text-muted">{c.price}</p>
@@ -34,7 +33,7 @@ export default function ComparePage() {
           ))}
         </div>
       </Band>
-      <div className="pt-20 md:pt-28">
+      <div className="pt-16 md:pt-24">
         <Closing />
       </div>
     </PageShell>

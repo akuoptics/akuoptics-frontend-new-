@@ -9,7 +9,6 @@ export default function DispensingPage() {
   return (
     <FeaturePage
       crumbs={pageInfo('/features/dispensing-epos').crumbs}
-      eyebrow="Dispensing and EPOS"
       title={
         <>
           Dispensing and EPOS, <span className="hl">on the same record.</span>
@@ -18,7 +17,6 @@ export default function DispensingPage() {
       lead="From the prescription to the collection, with the till built in."
       blocks={[
         {
-          eyebrow: 'Dispensing',
           title: (
             <>
               Start from <span className="hl">the prescription.</span>
@@ -29,7 +27,6 @@ export default function DispensingPage() {
           visual: <DashPanel />,
         },
         {
-          eyebrow: 'Orders',
           title: (
             <>
               Know where <span className="hl">every job is.</span>
@@ -40,7 +37,6 @@ export default function DispensingPage() {
           visual: <StatusPanel />,
         },
         {
-          eyebrow: 'Till',
           title: (
             <>
               Take the money <span className="hl">in the same system.</span>

@@ -9,7 +9,6 @@ export default function AboutPage() {
   return (
     <PageShell
       crumbs={pageInfo('/about').crumbs}
-      eyebrow="About"
       title={
         <>
           Built for independents, by people who <span className="hl">work with them.</span>
@@ -25,7 +24,6 @@ export default function AboutPage() {
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="What we will never do"
             title={
               <>
                 Five <span className="hl">promises.</span>
@@ -47,17 +45,17 @@ export default function AboutPage() {
       <Band>
         <div data-reveal className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <SectionHeading
-            eyebrow="Where we are"
+            align="left"
             title={
               <>
-                Built in <span className="hl">Manchester.</span>
+                Built for <span className="hl">independents.</span>
               </>
             }
             lead={<p>Aku Optics is practice management software for independent opticians, with hearing care to follow.</p>}
           />
-          <div className="night rounded-[28px] p-8 md:p-10">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#6fa8ff]">Talk to us</p>
-            <a href={`mailto:${salesEmail}`} className="mt-5 block break-words text-[clamp(24px,2.6vw,34px)] font-extrabold tracking-[-0.02em] hover:text-[#f0b866]">
+          <div className="night rounded-[24px] p-7 max-lg:text-center md:p-10">
+            <p className="text-sm font-semibold text-[#9cc3ff]">Talk to us</p>
+            <a href={`mailto:${salesEmail}`} className="mt-5 block break-words text-[clamp(24px,2.6vw,34px)] font-bold tracking-[-0.02em] hover:text-[#f0b866]">
               {salesEmail}
             </a>
             <p className="muted-night mt-3 leading-relaxed">Or book a demo and we will walk you through it on a call.</p>

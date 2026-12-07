@@ -8,7 +8,6 @@ export default function SecurityPage() {
   return (
     <PageShell
       crumbs={pageInfo('/security').crumbs}
-      eyebrow="Security"
       title={
         <>
           Your patients&apos; data, <span className="hl">handled properly.</span>
@@ -19,7 +18,6 @@ export default function SecurityPage() {
       <Band alt>
         <div data-reveal>
           <SectionHeading
-            eyebrow="How we handle it"
             title={
               <>
                 The basics, <span className="hl">done right.</span>
@@ -39,7 +37,6 @@ export default function SecurityPage() {
         />
       </Band>
       <Related
-        title="Related"
         items={[
           { href: '/guides/dspt-for-opticians', title: 'Guide: the DSPT', text: 'What it is and how to get through it.' },
           { href: '/guides/ico-registration-and-gdpr-for-optical-practices', title: 'Guide: ICO and UK GDPR', text: 'What a practice needs to do.' },
