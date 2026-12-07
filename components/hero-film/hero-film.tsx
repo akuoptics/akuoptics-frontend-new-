@@ -1,21 +1,24 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import { hanken, plex } from '@/app/fonts';
 import { Header } from '../header';
 import { useMotion } from '../motion';
 import { heroContent } from './hero-content';
 import './hero-film.css';
 
-const hanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-hanken', display: 'swap' });
-// Only the app screens inside the iPad use the mono font, and they load later.
-const plex = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex', display: 'swap', preload: false });
-
 const HAND_SRC = '/hero/hand.webp';
 const INTRO_LEN = 7.4; // seconds of headline intro before the app tour
 const HOLD_AT = 4.55; // if the film has not loaded yet, the intro waits here
 
-type Film = { introLen: number; total: number; apply: (t: number) => void; destroy: () => void };
+type Film = {
+  introLen: number;
+  total: number;
+  apply: (t: number, w?: number) => void;
+  /** where the action is across the iPad, for the phone framing */
+  focus: () => { x: number; at: 'left' | 'right' | 'mid' | 'tip' };
+  destroy: () => void;
+};
 
 /* ---------- easing ---------- */
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -32,13 +35,13 @@ const BLOBS_DARK = [[-200, -260, 0.13, 0.09, 240, 140], [-260, -300, 0.11, 0.15,
 // huge layers. Same order as the .hf-blob elements (b5, b1, b4, b3, b2):
 // size, then colour, centre strength and mid strength (matches the CSS).
 const BLOB_SHAPES = [[1200, 1000], [1300, 1000], [1000, 900], [1400, 820], [1100, 900]];
-const BLOB_RGB_LIGHT = [[130, 110, 235, 0.28, 0.09], [52, 112, 228, 0.55, 0.18], [40, 180, 155, 0.3, 0.1], [232, 168, 80, 0.55, 0.18], [96, 156, 245, 0.5, 0.16]];
-const BLOB_RGB_DARK = [[92, 70, 190, 0.42, 0.12], [31, 99, 224, 0.75, 0.28], [14, 158, 134, 0.42, 0.12], [223, 154, 62, 0.62, 0.2], [111, 168, 255, 0.55, 0.18]];
+const BLOB_RGB_LIGHT = [[59, 86, 128, 0.28, 0.09], [52, 112, 228, 0.55, 0.18], [143, 178, 226, 0.3, 0.1], [223, 154, 62, 0.55, 0.18], [96, 156, 245, 0.5, 0.16]];
+const BLOB_RGB_DARK = [[59, 86, 128, 0.42, 0.12], [31, 99, 224, 0.75, 0.28], [59, 86, 128, 0.42, 0.12], [223, 154, 62, 0.62, 0.2], [111, 168, 255, 0.55, 0.18]];
 // y centre, thickness, amplitude, wavelength, speed, phase for each colour wave
 const RIBBONS = [[320, 300, 90, 1500, 1.1, 0], [540, 330, 120, 1300, -1.4, 2], [780, 360, 110, 1700, 1.7, 4], [990, 380, 130, 1400, -1.2, 1]];
 const RIBBON_COLOURS = [
-  ['rgba(156,139,240,0)', 'rgba(156,139,240,.34)', 'rgba(52,112,228,.38)', 'rgba(52,112,228,0)'],
-  ['rgba(40,180,155,0)', 'rgba(40,180,155,.32)', 'rgba(111,168,255,.42)', 'rgba(111,168,255,0)'],
+  ['rgba(59,86,128,0)', 'rgba(59,86,128,.3)', 'rgba(52,112,228,.38)', 'rgba(52,112,228,0)'],
+  ['rgba(143,178,226,0)', 'rgba(143,178,226,.36)', 'rgba(111,168,255,.42)', 'rgba(111,168,255,0)'],
   ['rgba(52,112,228,0)', 'rgba(52,112,228,.55)', 'rgba(143,192,255,.6)', 'rgba(143,192,255,0)'],
   ['rgba(240,184,100,0)', 'rgba(232,168,80,.6)', 'rgba(246,205,132,.5)', 'rgba(246,205,132,0)'],
 ];
@@ -108,34 +111,6 @@ function typeState(T: number, lines: string[]) {
   return { text: lines[0], typing: false, sinceDone: 99 };
 }
 
-/* which phone screen is showing: each one starts as its typewriter line starts typing */
-function phoneScreen(T: number, lines: string[]) {
-  const n = lines.length;
-  let S = 0;
-  const starts: number[] = [];
-  let cycle = 0;
-  lines.forEach((cur, i) => {
-    const next = lines[(i + 1) % n];
-    let k = 0;
-    while (k < cur.length && k < next.length && cur[k] === next[k]) k++;
-    if (n === 1) k = 0;
-    const del = (cur.length - k) * DEL, typ = (next.length - k) * TYPE;
-    starts.push(S + HOLD + del + GAP); // when line i+1 starts typing
-    S += HOLD + del + GAP + typ;
-  });
-  cycle = S;
-  const ENTER = 7.7; // the app screens start once the phone has spun in and landed (phone.ts)
-  const t = T - TYPE_START;
-  if (t < 0 || n === 1) return { scr: 0, since: Math.max(0, T - ENTER), prev: -1 };
-  const loops = Math.floor(t / cycle), tc = t - loops * cycle;
-  for (let i = n - 1; i >= 0; i--) {
-    if (tc >= starts[i]) return { scr: (i + 1) % n, since: tc - starts[i], prev: i };
-  }
-  return loops === 0
-    ? { scr: 0, since: T - ENTER, prev: -1 }
-    : { scr: 0, since: tc + cycle - starts[n - 1], prev: n - 1 };
-}
-
 function buildDust(count: number) {
   const U = new Float32Array(count), V = new Float32Array(count), P = new Float32Array(count), A = new Float32Array(count), B = new Uint8Array(count);
   let seed = 7;
@@ -187,19 +162,24 @@ export function HeroFilm() {
     const goldBtn = $<HTMLElement>('.hf-btn-gold');
     const typeLines = (heroContent.rotating.length ? heroContent.rotating : [heroContent.highlight]).filter(Boolean);
     let field: MField | null = null, fieldDpr = 1, isMobile = false, lastTyped = '';
-    const phoneBox = $<HTMLElement>('.hf-phonebox');
-    type Phone = { apply: (T: number, scr: number, since: number, prev: number) => void; destroy: () => void };
-    let phone: Phone | null = null, phoneLoading = false;
-    const loadPhone = async () => {
-      if (phone || phoneLoading) return;
-      phoneLoading = true;
-      try {
-        const { createPhone } = await import('./phone');
-        if (alive) phone = createPhone(phoneBox);
-      } finally {
-        phoneLoading = false;
-      }
-      kick.current();
+    // Phones show a part of the iPad film, cropped by the screen's edges; it
+    // pans across the iPad to where the action is (see draw()).
+    const phone = { k: 0.55, x: -40, v: 0, y: 0 };
+    const placePhone = () => {
+      stageBox.style.transform = `translate(${(-(254 + phone.x) * phone.k).toFixed(1)}px, ${phone.y.toFixed(1)}px) scale(${phone.k.toFixed(4)})`;
+    };
+    // Glide (a spring, so it eases in and out) towards the film's action: the
+    // sidebar, a fingertip, a zoomed-in spot or a floating card.
+    const panPhone = (dt: number) => {
+      if (!film || dt <= 0) return;
+      const vw = W / phone.k, f = film.focus();
+      // a fingertip or a zoom shows the half of the iPad it is in, bezel and all
+      const half = f.x < 706 ? -40 : 1452 - vw;
+      let to = f.at === 'left' ? f.x : f.at === 'right' ? f.x - vw : half;
+      to = vw >= 1500 ? (1412 - vw) / 2 : Math.min(1700 - vw, Math.max(-300, to));
+      const w = 3.2;
+      phone.v += (w * w * (to - phone.x) - 2 * w * phone.v) * dt;
+      phone.x += phone.v * dt;
     };
     const words = [...h1.querySelectorAll<HTMLElement>('.w')];
     const lineCount = words.filter(w => !w.closest('.hi')).length;
@@ -243,21 +223,20 @@ export function HeroFilm() {
           fieldEl.height = Math.round(H * fieldDpr);
         }
         if (!field) field = buildField(lowEnd ? 9000 : 15000);
-        // the phone sits under the buttons (measured without the intro's transforms)
-        const copy = ctas.offsetParent as HTMLElement | null;
-        const copyBottom = (copy ? copy.offsetTop : 96) + ctas.offsetTop + ctas.offsetHeight;
-        const ps = Math.min(W * 0.64, 280, Math.max(180, (H - copyBottom - 20) * 0.62)) / 300;
-        phoneBox.style.top = `${copyBottom + 26}px`;
-        phoneBox.style.transform = `scale(${ps})`;
       }
       if (W >= 900) {
         k = W / 1920;
         stageBox.style.transform = `translate(0px, ${96 - 100 * k}px) scale(${k})`;
       } else {
-        k = W / 1480;
-        const copyBottom = ctas.getBoundingClientRect().bottom - root.getBoundingClientRect().top;
-        const y = Math.max(H - (372 + 880) * k, copyBottom + 18 - 372 * k);
-        stageBox.style.transform = `translate(${-220 * k}px, ${y}px) scale(${k})`;
+        // Phones: the iPad (1412 x 1000 at x 254, y 372 in the 1920 box) sits
+        // just under the buttons, about 830 of its pixels (a little over half)
+        // across the screen, so its full height fits on most phones (wider
+        // screens see more of it). The x is set each frame by panPhone().
+        const copy = ctas.offsetParent as HTMLElement | null;
+        const copyBottom = (copy ? copy.offsetTop : 96) + ctas.offsetTop + ctas.offsetHeight;
+        k = phone.k = Math.min(0.51, W / 835);
+        phone.y = copyBottom + 30 - 372 * k;
+        placePhone();
       }
       // headline geometry, measured without any transform applied
       const prev = h1.style.transform;
@@ -325,16 +304,9 @@ export function HeroFilm() {
 
     /* ---------- phones: typewriter headline and living buttons ---------- */
     const drawMobileLife = (T: number) => {
-      // fetch the phone mockup once the giant word has settled, so it does not
-      // compete with the start of the intro (it appears at 5.5s)
-      if (!phone && T >= 2) void loadPhone();
       const live = T >= 5.6;
       root.classList.toggle('hf-live', live);
       root.classList.toggle('hf-typing', T >= TYPE_START);
-      if (phone) {
-        const ps = phoneScreen(T, typeLines);
-        phone.apply(T, ps.scr % 4, ps.since, ps.prev < 0 ? -1 : ps.prev % 4);
-      }
       if (T >= TYPE_START) {
         const st = typeState(T, typeLines);
         if (st.text !== lastTyped) { typedEl.textContent = st.text; lastTyped = st.text; }
@@ -377,8 +349,8 @@ export function HeroFilm() {
         rctx.fillStyle = grad;
         rctx.fill();
       });
-      // phones: a soft wash behind white, not bold bands
-      ribbons.style.opacity = String((isMobile ? 0.5 : 0.85) * calm);
+      // a faint wash behind white, never bold bands
+      ribbons.style.opacity = String((isMobile ? 0.2 : 0.3) * calm);
     };
     const drawDust = (t: number, o: number) => {
       if (!dctx) return;
@@ -485,7 +457,7 @@ export function HeroFilm() {
       // in light mode the colours stay quiet while the headline plays
       const calm = isDark ? 1 : T < 5.2 ? 0.18 : Math.min(1, 0.18 + ((T - 5.2) / 1.6) * 0.82);
       const boost = (T < INTRO_LEN ? 1 : Math.max(0.78, 1 - (T - INTRO_LEN) * 0.06)) * calm;
-      const B = isDark ? BLOBS_DARK : BLOBS_LIGHT, amt = isMobile ? (isDark ? 0.75 : 0.55) : isDark ? 0.42 : 0.55;
+      const B = isDark ? BLOBS_DARK : BLOBS_LIGHT, amt = isMobile ? (isDark ? 0.45 : 0.22) : isDark ? 0.28 : 0.22; // faint: the colour is a tint, not a feature
       const blobAt = (i: number): BlobPos => {
         const [x, y, fx, fy, ax, ay] = B[i];
         return { dx: x + ax * Math.sin(bt * fx + i * 1.7), dy: y + ay * Math.cos(bt * fy + i * 0.9), s: 1 + 0.12 * Math.sin(bt * 0.21 + i), o: amt * boost * (0.85 + 0.15 * Math.sin(bt * 0.4 + i * 2)) };
@@ -522,6 +494,9 @@ export function HeroFilm() {
           import('./film'),
           (async () => { const img = new Image(); img.src = HAND_SRC; try { await img.decode(); } catch {} })(),
         ]);
+        // A hero that was torn down while the code loaded (dev remounts) must not
+        // build: it would wipe the live hero's iPad and leave the stage empty.
+        if (!alive) return;
         builtDark = isDark;
         f = (await createFilm({ stage, dark: builtDark, handSrc: HAND_SRC })) as Film;
       } finally {
@@ -532,24 +507,29 @@ export function HeroFilm() {
       if (builtDark !== isDark) { f.destroy(); return loadFilm(); } // theme changed while loading
       film = f;
       total = f.total;
-      film.apply(T);
+      film.apply(T, wall);
       kick.current();
     };
-    // Start fetching the iPad (or phone) film as soon as the hero starts, so it
+    // Start fetching the iPad film as soon as the hero starts, so it
     // is ready before the intro reaches HOLD_AT and the iPad rises on time.
-    // (Phones fetch their mockup a little later, from drawMobileLife.)
-    const startLoad = () => { if (!isMobile) void loadFilm(); };
+    const startLoad = () => void loadFilm();
 
     /* ---------- clock ---------- */
     let T = reduce ? INTRO_LEN + 1.2 : 0;
+    // wall keeps counting when the tour loops back, so the iPad's gentle sway never jumps
+    let wall = T;
+    // phones: the film's own clock (the headline keeps its own, T); it waits
+    // where the iPad starts to rise until the film has loaded
+    let ft = T;
     let total = 150.4;
     let bt = reduce ? 6 : 0;
     let raf = 0, last = 0, onScreen = true, lite = false, slowAvg = 1 / 60;
     const running = () => !reduce && onScreen && !pausedRef.current && document.visibilityState === 'visible';
     const draw = () => {
       drawIntro(T);
-      drawBackground(bt, T);
-      if (film && !isMobile) film.apply(Math.min(T, total));
+      drawBackground(bt, wall);
+      if (film) film.apply(isMobile ? ft : Math.min(T, total), wall);
+      if (isMobile) placePhone();
     };
     const frame = (now: number) => {
       raf = 0;
@@ -569,8 +549,21 @@ export function HeroFilm() {
         }
       }
       bt += dt;
-      if (isMobile) T += dt; // phones: no app tour, the headline keeps living
-      else if (film || T < HOLD_AT) T = Math.min(total, T + dt);
+      if (isMobile) {
+        T += dt; // the typewriter headline
+        if (film || ft < 5.05) {
+          ft = film ? ft + dt : Math.min(5.05, ft + dt);
+          wall += dt;
+          if (film && ft >= total) ft = film.introLen + (ft - total);
+        }
+        panPhone(dt);
+      } else if (film || T < HOLD_AT) {
+        T += dt;
+        wall += dt;
+        // the app tour loops forever: after the finale it starts again from the dashboard
+        if (film && T >= total) T = film.introLen + (T - total);
+        else if (!film) T = Math.min(total, T);
+      }
       draw();
       raf = requestAnimationFrame(frame);
     };
@@ -585,8 +578,7 @@ export function HeroFilm() {
     startLoad();
     const settle = () => {
       measure();
-      if (!isMobile && !film) void loadFilm();
-      if (isMobile && !phone && T >= 2) void loadPhone();
+      if (!film) void loadFilm();
       if (!isMobile && T > total) T = total;
       draw();
     };
@@ -623,7 +615,6 @@ export function HeroFilm() {
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', onResize);
       if (film) film.destroy();
-      if (phone) phone.destroy();
       kick.current = () => {};
     };
   }, []);
@@ -710,7 +701,6 @@ export function HeroFilm() {
           </div>
         </div>
 
-        <div className="hf-phonebox" aria-hidden="true" />
       </section>
     </div>
   );

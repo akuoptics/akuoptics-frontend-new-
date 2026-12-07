@@ -95,17 +95,17 @@ const D=L.dashboard.holder;
 const statVals=styleHas(D,'span',/font-size:30px/);
 const statTiles=statVals.map(e=>e.parentElement.parentElement);
 const statTargets=[3482,1240,611,150,12],statFmt=['£','£','','',''];
-const dashTiles=styleHas(D,'a',/height:112px/);
+const dashTiles=styleHas(D,'a',/min-height:136px/);
 const themeBtn=q(D,'button[aria-label="Switch theme"]')[0];
 const custBtn=byText(D,'Customise','button')[0]||q(D,'button').find(b=>b.textContent.includes('Customise'));
 /* diary */
 const A=L.appointments.holder;
 const blocks=styleHas(A,'div',/border-radius:9px;background:/);
-const priya=blocks.find(b=>b.textContent.includes('Priya Shah'));
+const priya=blocks.find(b=>b.textContent.includes('Penny Shaw'));
 const bookBtn=q(A,'button').find(b=>b.textContent.trim()==='Book');
 const newBlock=document.createElement('div');
-newBlock.setAttribute('style','position:absolute;left:6px;right:6px;top:133px;height:46px;box-sizing:border-box;padding:7px 10px;border-radius:9px;'+(DARK?'background:#16335F;border:1.5px solid #6FA8FF;':'background:#D7E3F8;border:1.5px solid #3B6FD4;')+'overflow:hidden;z-index:4');
-newBlock.innerHTML='<div style="font-size:13.5px;font-weight:800;color:'+(DARK?'#FFFFFF':'#061D3E')+'">Kemi Adebayo · New</div><div style="font-size:12px;color:'+(DARK?'#B7C8E2':'#1E3150')+';margin-top:2px">10:15–10:45 · Eye examination</div>';
+newBlock.setAttribute('style','position:absolute;left:6px;right:6px;top:133px;height:46px;box-sizing:border-box;padding:5px 10px;line-height:1.25;border-radius:9px;'+(DARK?'background:#16335F;border:1.5px solid #6FA8FF;':'background:#D7E3F8;border:1.5px solid #3B6FD4;')+'overflow:hidden;z-index:4');
+newBlock.innerHTML='<div style="font-size:13.5px;font-weight:800;color:'+(DARK?'#FFFFFF':'#061D3E')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Katie Allen · New</div><div style="font-size:12px;color:'+(DARK?'#B7C8E2':'#1E3150')+';margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">10:15–10:45 · Eye examination</div>';
 priya.parentElement.appendChild(newBlock);
 const priyaTime=priya.children[1];const priyaT0=priyaTime.textContent,priyaT1=priyaT0.replace('10:15–10:45','11:45–12:15');
 /* queue */
@@ -141,13 +141,13 @@ const sendBtn=byText(F,'Send reply','button')[0];
 /* dispensing */
 const P=L.dispensing.holder;
 const disRows=q(P,'tbody tr');
-const graceRow=disRows.find(r=>r.textContent.includes('Grace Adeyemi'));
+const graceRow=disRows.find(r=>r.textContent.includes('Grace Ashworth'));
 const gracePill=graceRow.children[3].querySelector('span span');
 const inLab=disRows.find(r=>r.textContent.includes('DO-7HBCEP')).children[3].querySelector('span span');
 const readyStyle=gracePill.getAttribute('style'),labStyle=inLab.getAttribute('style');
 /* lab */
 const LB=L.lab.holder;
-const tundeRow=q(LB,'tbody tr').find(r=>r.textContent.includes('Tunde Bakare'));
+const tundeRow=q(LB,'tbody tr').find(r=>r.textContent.includes('Tom Baker'));
 const fastPill=byText(tundeRow,'Fast Track','span')[0];
 const tomorrow=q(tundeRow,'span').find(e=>e.textContent.trim()==='Tomorrow');
 const labRows=q(LB,'tbody tr');
@@ -164,22 +164,22 @@ function appPt(name,el,fx=.5,fy=.5){const h=L[name].holder,hr=h.getBoundingClien
 
 /* ---------- floating cards ---------- */
 const CARDS={
- arrived:['Patient arrived','Priya Shah · Testroom 1','#E0A030',-150,250],
- booknew:['Booked in seconds','Kemi Adebayo · 10:15 · Testroom 1','#3B6FD4',1120,300],
- called:['Ruth Morgan called in','Contact lens aftercare · CL Clinic','#3B6FD4',1120,180],
- found:['Patient found','Amara Okafor · CX-56633','#3B6FD4',-160,300],
- history:['Full history in one place','Exams, orders, recalls and notes','#35A05A',1110,120],
- sent:['22 reminders sent','Text · WhatsApp · email · letter','#3B6FD4',1130,240],
- booked:['£4,180 booked from recalls','14 patients back in the diary','#35A05A',-140,420],
- reply:['Reply sent to Grace','Drafted by Aku from her record','#3B6FD4',-160,200],
- ready:['Glasses ready','Text sent to Grace Adeyemi','#35A05A',1140,300],
- labc:['Lab job on track','Fast Track · due tomorrow','#E0A030',-150,330],
- takings:['Takings up 12.4%','Compared with the last 30 days','#35A05A',1120,140],
- dark:DARK?['Light mode, one tap away','Each user picks their own theme','#DF9A3E',1120,230]:['Dark mode, built in','Easy on the eyes for late clinics','#3B5680',1120,230],
- f1:['£4,180 booked from recalls','14 patients back in the diary','#35A05A',-170,170],
- f2:['Patient arrived','Priya Shah · Testroom 1','#E0A030',1230,110],
- f3:['Glasses ready','Text sent to Grace Adeyemi','#35A05A',-130,520],
- f4:['Reply sent to Grace','Drafted by Aku from her record','#3B6FD4',1180,470]
+ arrived:['Patient arrived','Penny Shaw · Testroom 1','#E0A030',-215,250],
+ booknew:['Booked in seconds','Katie Allen · 10:15 · Testroom 1','#3B6FD4',1270,300],
+ called:['Ruth Morgan called in','Contact lens aftercare · CL Clinic','#3B6FD4',1270,180],
+ found:['Patient found','Alice Osborne · CX-56633','#3B6FD4',-215,300],
+ history:['Full history in one place','Exams, orders, recalls and notes','#35A05A',1270,120],
+ sent:['22 reminders sent','Text · WhatsApp · email · letter','#3B6FD4',1270,240],
+ booked:['£4,180 booked from recalls','14 patients back in the diary','#35A05A',-215,420],
+ reply:['Reply sent to Grace','Drafted by Aku from her record','#3B6FD4',-215,200],
+ ready:['Glasses ready','Text sent to Grace Ashworth','#35A05A',1270,300],
+ labc:['Lab job on track','Fast Track · due tomorrow','#E0A030',-215,330],
+ takings:['Takings up 12.4%','Compared with the last 30 days','#35A05A',1270,140],
+ dark:DARK?['Light mode, one tap away','Each user picks their own theme','#DF9A3E',1270,230]:['Dark mode, built in','Easy on the eyes for late clinics','#3B5680',1240,230],
+ f1:['£4,180 booked from recalls','14 patients back in the diary','#35A05A',-215,170],
+ f2:['Patient arrived','Penny Shaw · Testroom 1','#E0A030',1270,110],
+ f3:['Glasses ready','Text sent to Grace Ashworth','#35A05A',-215,520],
+ f4:['Reply sent to Grace','Drafted by Aku from her record','#3B6FD4',1270,470]
 };
 const cardsEl=stage.querySelector('.cards');const CE={};
 for(const [k,[t,s,c,x,y]] of Object.entries(CARDS)){const d=document.createElement('div');d.className='card';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=`<span class="dot" style="background:${c}"></span><div><b></b><span class="s"></span></div>`;d.querySelector('b').textContent=t;d.querySelector('.s').textContent=s;cardsEl.appendChild(d);CE[k]=d}
@@ -329,8 +329,10 @@ function buildTimeline(){
   /* 13 finale: pull back, everything it did floats around it */
   chap('Finale',107);
   tilt(.2,1.2,{rx:6,ry:0,ss:.94});
-  card('f1',.6,99);card('f2',.9,99);card('f3',1.2,99);card('f4',1.5,99);
+  card('f1',.6,7.0);card('f2',.9,7.15);card('f3',1.2,7.3);card('f4',1.5,7.45);
   M(1.6,2.4,'statPulse',0,1,'lin');
+  /* then settle back to the opening dashboard, so the tour loops without a jump */
+  tilt(7.6,1.2,{});
   MAIN_LEN=143;
   INTRO.sort((a,b)=>a.t0-b.t0);MAIN.sort((a,b)=>a.t0-b.t0);
   TOTAL=INTRO_LEN+MAIN_LEN;
@@ -345,7 +347,20 @@ function stateAt(T){
 
 const money=(v,p)=>p+Math.round(v).toLocaleString('en-GB');
 const zp=(st,n)=>{const z=st['z_'+n],k=0.9444*z;const tx=Math.min(0,Math.max(1360-1440*k,680-k*st['ax_'+n]));const ty=Math.min(0,Math.max(952-1008*k,476-k*st['ay_'+n]));return {k,tx,ty}};
-const PNAME='Amara Okafor';
+const PNAME='Alice Osborne';
+/* Where the action is, across the iPad (x in stage pixels, 0 = its left edge),
+   for phones, which show only part of it: the hand's fingertip, else a
+   floating card (its outer edge), else the point a zoom is on, else the left
+   side with the sidebar. */
+let focus={x:-40,at:'left'};const cardW={};
+function focusOf(st,z){
+  if(st.hO>.05)return {x:22+z.tx+z.k*st.hax,at:'tip'};
+  let best=null,bv=.05;for(const k in CARDS){if(st['c_'+k]>bv){bv=st['c_'+k];best=k}}
+  if(best){const x=CARDS[best][3],w=cardW[best]||(cardW[best]=CE[best].offsetWidth||380);return x<0?{x:x-36,at:'left'}:{x:x+w+36,at:'right'}}
+  let top=null,to=.5;for(const n of SCREENS){if(st['o_'+n]>to){to=st['o_'+n];top=n}}
+  if(top&&st['z_'+top]>1.05){const q=zp(st,top);return {x:22+q.tx+q.k*st['ax_'+top],at:'mid'}}
+  return {x:-40,at:'left'};
+}
 function apply(st){
   const dr=st.drift,tt=st.T;
   stage.style.transform=`translateY(${st.sy}px) rotateX(${st.rx+dr*1.4*Math.sin(tt*.55)}deg) rotateY(${st.ry+dr*2.2*Math.sin(tt*.37)}deg) rotateZ(${st.rz}deg) scale(${st.ss})`;
@@ -379,6 +394,7 @@ function apply(st){
   line.style.strokeDasharray=lineLen;line.style.strokeDashoffset=lineLen*(1-st.lineP);area.style.opacity=st.areaO;
   revVal.textContent=money(48260*st.revCnt,'£');
   const z=zp(st,st.hLayer);const tipX=22+z.tx+z.k*st.hax+st.hdx,tipY=22+z.ty+z.k*st.hay+st.hdy;
+  focus=focusOf(st,z);
   hand.style.opacity=st.hO;hand.style.transform=`translate(${tipX-9}px,${tipY-19}px) translateZ(200px) scale(${1-.04*st.press})`;
   rip.style.opacity=st.rip*.9;rip.style.transform=`scale(${st.ripS})`;
 }
@@ -391,17 +407,20 @@ function apply(st){
   return {
     introLen: INTRO_LEN,
     total: TOTAL,
-    apply(T) {
-      if (T === lastT) return;
-      lastT = T;
+    focus: () => focus,
+    // T: where the tour is (it loops); w: time since it started, for the gentle sway and glow
+    apply(T, w = T) {
+      if (w === lastT) return;
+      lastT = w;
       const st = stateAt(T);
+      st.T = w;
       apply(st);
       shadow.style.opacity = String(Math.max(0, Math.min(1, 1 - st.sy / 500)));
       shadow.style.transform = `translateY(${st.sy}px) scale(${st.ss})`;
       stage.style.opacity = st.sy >= 759 ? '0' : '1';
       if (DARK) {
-        spin.style.transform = `rotate(${T * 34}deg)`;
-        drawGlow(T);
+        spin.style.transform = `rotate(${w * 34}deg)`;
+        drawGlow(w);
       }
     },
     destroy() {
