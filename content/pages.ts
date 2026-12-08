@@ -90,7 +90,8 @@ const base: PageInfo[] = [
   },
   { path: '/sitemap', title: 'Site Map | Aku Optics', description: 'Every page on the Aku Optics website, from the platform, recalls, AI and pricing to comparisons and guides, with what each page covers.', keyword: 'site map', crumbs: [{ name: 'Site map' }] },
   // pages kept from the live site
-  { path: '/audit', title: 'The Sleeping Revenue Audit | Aku Optics', description: 'See what is overdue in your patient file in about sixty seconds. No email needed for the estimate, and the full audit is free.', keyword: 'patient recall revenue audit', crumbs: [{ name: 'Free audit' }] },
+  // hidden: the audit page lives in app/_audit (out of routing). To restore, rename it back to app/audit and uncomment this line.
+  // { path: '/audit', title: 'The Sleeping Revenue Audit | Aku Optics', description: 'See what is overdue in your patient file in about sixty seconds. No email needed for the estimate, and the full audit is free.', keyword: 'patient recall revenue audit', crumbs: [{ name: 'Free audit' }] },
   { path: '/privacy', title: 'Privacy notice | Aku Optics', description: 'How Aku Optics collects, uses and safeguards personal data, and how practices and patients exercise their rights under UK GDPR.', keyword: 'privacy notice', crumbs: [{ name: 'Privacy' }] },
   { path: '/terms', title: 'Terms of service | Aku Optics', description: 'The terms governing use of the Aku Optics website and practice management platform.', keyword: 'terms of service', crumbs: [{ name: 'Terms' }] },
   { path: '/cookies', title: 'Cookies | Aku Optics', description: 'This site is cookieless by design. No tracking cookies, no consent banner.', keyword: 'cookies', crumbs: [{ name: 'Cookies' }] },

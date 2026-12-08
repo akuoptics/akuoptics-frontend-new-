@@ -15,8 +15,8 @@ export default function NotFound() {
           <Button href="/">
             Back to the home page <Icon className="h-4 w-4" />
           </Button>
-          <Button href="/audit" variant="ghost">
-            Run the free audit
+          <Button href="/sitemap" variant="ghost">
+            Browse the site map
           </Button>
         </div>
       }

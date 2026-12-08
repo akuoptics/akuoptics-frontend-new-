@@ -36,7 +36,7 @@ export const footerColumns: { title: string; links: [label: string, href: string
   },
   {
     title: 'Resources',
-    links: [['Guides', '/guides'], ['Blog', '/blog'], ['Free audit', '/audit'], ['Site map', '/sitemap'], ['Book a demo', demoUrl], ['Sign in', trialUrl]],
+    links: [['Guides', '/guides'], ['Blog', '/blog'], ['Site map', '/sitemap'], ['Book a demo', demoUrl], ['Sign in', trialUrl]],
   },
 ];
 export const legalLinks: [label: string, href: string][] = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies']];
